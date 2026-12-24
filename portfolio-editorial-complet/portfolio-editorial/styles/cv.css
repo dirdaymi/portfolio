@@ -1,0 +1,42 @@
+.cv-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 34px; align-items: start; }
+.cv-sidebar { position: sticky; top: 110px; }
+.cv-sidebar h2 { margin: 16px 0; font-size: 1.65rem; }
+.cv-sidebar > p { font-size: .9rem; }
+.cv-file-data { margin: 28px 0; border-top: 1px solid var(--ink); }
+.cv-file-data > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cv-file-data dt { color: var(--muted); font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.cv-file-data dd { margin: 0; font-size: .88rem; text-align: right; }
+.cv-actions { display: grid; gap: 10px; }
+.cv-actions .btn { width: 100%; }
+.cv-sidebar .cv-note { margin-top: 20px; font-family: var(--mono); font-size: .8rem; line-height: 1.7; }
+.cv-viewer { min-width: 0; border: 1px solid var(--ink); background: #d9d9d4; }
+.cv-viewer-bar { display: flex; justify-content: space-between; gap: 20px; padding: 12px 15px; overflow: hidden; border-bottom: 1px solid var(--ink); background: var(--ink); color: #fff; font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; white-space: nowrap; }
+.cv-viewer-bar > span:first-child { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.cv-viewer-bar > span:last-child { overflow: hidden; color: #aaa; text-overflow: ellipsis; }
+.cv-viewer-bar i { display: inline-block; width: 6px; height: 6px; background: var(--accent); }
+.cv-viewer object { display: block; width: 100%; height: 820px; min-height: 65vh; border: 0; background: #fff; }
+.cv-fallback { display: grid; min-height: 400px; padding: 40px; place-content: center; text-align: center; }
+
+@media (max-width: 900px) {
+  .cv-layout { grid-template-columns: 1fr; }
+  .cv-sidebar { position: static; }
+  .cv-sidebar h2 br { display: none; }
+  .cv-file-data { max-width: 480px; }
+  .cv-actions { display: flex; flex-wrap: wrap; }
+  .cv-actions .btn { width: auto; }
+  .cv-viewer object { height: 72vh; min-height: 560px; }
+}
+
+@media (max-width: 520px) {
+  .cv-actions { display: grid; }
+  .cv-actions .btn { width: 100%; }
+  .cv-viewer-bar > span:last-child { display: none; }
+  .cv-viewer object { height: 65vh; min-height: 440px; }
+}
+
+@media print {
+  .cv-sidebar, .cv-viewer-bar { display: none !important; }
+  .cv-layout { display: block; }
+  .cv-viewer { border: 0; }
+  .cv-viewer object { height: 100vh; }
+}

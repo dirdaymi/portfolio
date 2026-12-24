@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture PKI hors ligne et topologie WireGuard AtlasLog</title>
+  <desc id="desc">Une autorité racine et une autorité émettrice hors ligne délivrent des certificats HTTPS. Séparément, OPNsense termine trois instances WireGuard pour les zones PROD, DMZ et EXT.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#242424"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#8a8a84"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d9271c"/></marker>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#f1f1ed}.kicker,.label,.meta{font-family:Consolas,monospace}.kicker{font-size:12px;letter-spacing:2px;fill:#d9271c}.zone{fill:#141414;stroke:#666660;stroke-width:1.5}.node{fill:#202020;stroke:#666660}.node-title{font:700 15px Arial,sans-serif;fill:#f1f1ed}.label{font-size:12px;fill:#b8b8b2}.meta{font-size:11px;fill:#92928c}.flow{fill:none;stroke:#8a8a84;stroke-width:2;marker-end:url(#arrow)}.flow-red{fill:none;stroke:#d9271c;stroke-width:2;marker-end:url(#arrow-red)}.flow-label{font:11px Consolas,monospace;fill:#d9271c}
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#0a0a0a"/><rect width="1200" height="675" fill="url(#grid)"/>
+  <text x="40" y="42" class="kicker">OPENSSL / PKI HORS LIGNE + WIREGUARD</text>
+  <text x="40" y="79" class="title">Deux mécanismes de confiance, deux rôles distincts</text>
+  <text x="1160" y="42" text-anchor="end" class="meta">SOURCE · ZALS / P1-RÉSEAU-SOCLE</text>
+
+  <rect x="40" y="110" width="510" height="475" class="zone"/>
+  <text x="62" y="140" class="kicker">01 · PKI À DEUX NIVEAUX</text>
+  <rect x="72" y="160" width="446" height="92" fill="#1d1d1d" stroke="#d9271c" stroke-dasharray="7 5"/>
+  <text x="92" y="190" class="node-title">ATL-RCA · ATLASLOG ROOT CA</text>
+  <text x="92" y="215" class="label">RSA 4096 · 10 ANS · AUTO-SIGNATURE</text>
+  <text x="92" y="237" class="flow-label">0 NIC · HORS LIGNE · CLÉ AES-256</text>
+  <path d="M295 252V290" class="flow-red"/>
+  <rect x="315" y="258" width="183" height="25" fill="#0a0a0a"/>
+  <text x="323" y="275" class="meta">CSR + CERT · USB</text>
+
+  <rect x="72" y="290" width="446" height="92" fill="#d9271c"/>
+  <text x="92" y="320" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#0a0a0a">ATL-ICA · ATLASLOG ISSUING CA</text>
+  <text x="92" y="345" font-family="Consolas,monospace" font-size="12" fill="#0a0a0a">RSA 4096 · 5 ANS · PATHLEN:0</text>
+  <text x="92" y="367" font-family="Consolas,monospace" font-size="11" font-weight="700" fill="#0a0a0a">0 NIC · SIGNATURE + RÉVOCATION / CRL</text>
+
+  <path d="M200 382V410H180V435" class="flow"/>
+  <path d="M390 382V410H410V435" class="flow"/>
+  <rect x="72" y="435" width="210" height="105" class="node"/>
+  <text x="87" y="464" class="node-title">ATL-WEB</text>
+  <text x="87" y="489" class="label">NGINX · TLS 1.2/1.3</text>
+  <text x="87" y="512" class="meta">RSA 2048 · 397 J</text>
+  <text x="87" y="531" class="flow-label">PORT 8443</text>
+  <rect x="308" y="435" width="210" height="105" class="node"/>
+  <text x="323" y="464" class="node-title">OPNSENSE GUI</text>
+  <text x="323" y="489" class="label">HTTPS · 10.100.0.2</text>
+  <text x="323" y="512" class="meta">RSA 2048 · 397 J</text>
+  <text x="323" y="531" class="flow-label">CERTIFICAT « VPN »</text>
+  <text x="72" y="565" class="meta">LES CLÉS PRIVÉES RESTENT SUR LEUR VM ; SEULS CSR,</text>
+  <text x="72" y="582" class="meta">CERTIFICATS PUBLICS ET CRL CIRCULENT PAR USB.</text>
+
+  <rect x="580" y="110" width="580" height="475" class="zone"/>
+  <text x="602" y="140" class="kicker">02 · WIREGUARD HUB-AND-SPOKE</text>
+  <rect x="620" y="160" width="500" height="105" fill="#1d1d1d" stroke="#d9271c" stroke-width="2"/>
+  <text x="870" y="191" text-anchor="middle" class="node-title">OPNSENSE · HUB VPN ET PARE-FEU</text>
+  <text x="870" y="217" text-anchor="middle" class="label">WAN · UDP 51821 → 51824</text>
+  <text x="870" y="242" text-anchor="middle" class="flow-label">1 INSTANCE + 1 INTERFACE PAR ZONE</text>
+
+  <path d="M700 375V315H760V265" class="flow"/>
+  <path d="M870 375V265" class="flow"/>
+  <path d="M1040 375V315H980V265" class="flow"/>
+  <text x="728" y="305" class="meta">TUNNELS CHIFFRÉS</text>
+
+  <rect x="610" y="375" width="170" height="145" class="node"/>
+  <text x="695" y="404" text-anchor="middle" class="node-title">WG-PROD</text>
+  <text x="695" y="429" text-anchor="middle" class="flow-label">UDP 51821</text>
+  <text x="695" y="454" text-anchor="middle" class="label">GW · .33/27</text>
+  <text x="695" y="480" text-anchor="middle" class="meta">ATL-DC · .34</text>
+  <text x="695" y="502" text-anchor="middle" class="meta">ALLOWED IP /32</text>
+
+  <rect x="785" y="375" width="170" height="145" class="node"/>
+  <text x="870" y="404" text-anchor="middle" class="node-title">WG-DMZ</text>
+  <text x="870" y="429" text-anchor="middle" class="flow-label">UDP 51822</text>
+  <text x="870" y="454" text-anchor="middle" class="label">GW · .65/27</text>
+  <text x="870" y="480" text-anchor="middle" class="meta">WEB · .66 / DB · .67</text>
+  <text x="870" y="502" text-anchor="middle" class="meta">ALLOWED IP /32</text>
+
+  <rect x="960" y="375" width="170" height="145" class="node"/>
+  <text x="1045" y="404" text-anchor="middle" class="node-title">WG-EXT</text>
+  <text x="1045" y="429" text-anchor="middle" class="flow-label">UDP 51823</text>
+  <text x="1045" y="454" text-anchor="middle" class="label">GW · .161/27</text>
+  <text x="1045" y="480" text-anchor="middle" class="meta">ATL-CLI · .162</text>
+  <text x="1045" y="502" text-anchor="middle" class="meta">ALLOWED IP /32</text>
+  <text x="620" y="552" class="meta">CHAQUE PEER POSSÈDE SA PAIRE DE CLÉS WIREGUARD ;</text>
+  <text x="620" y="572" class="meta">ALLOWEDIPS=0.0.0.0/0 CÔTÉ VM · KEEPALIVE=25 S.</text>
+
+  <rect x="40" y="607" width="1120" height="1" fill="#363636"/>
+  <text x="40" y="634" class="flow-label">IMPORTANT · WIREGUARD N’UTILISE PAS DE CERTIFICATS X.509.</text>
+  <text x="40" y="657" class="meta">LA PKI SERT LES CERTIFICATS HTTPS DU WEB ET DE LA GUI ; WIREGUARD UTILISE SES PROPRES CLÉS PUBLIQUES/PRIVÉES.</text>
+  <text x="1160" y="657" text-anchor="end" class="meta">ATLASLOG · 10.100.0.0/24</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture réseau OPNsense avec proxy et haute disponibilité</title>
+  <desc id="desc">Le WAN arrive sur deux pare-feu OPNsense redondants. Les flux sont répartis entre DMZ, réseau utilisateur via Squid et zone d’administration isolée.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#242424"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#8a8a84"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d9271c"/></marker>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#f1f1ed}.kicker,.label,.meta{font-family:Consolas,monospace}.kicker{font-size:12px;letter-spacing:2px;fill:#d9271c}.zone{fill:#141414;stroke:#666660;stroke-width:1.5}.node{fill:#202020;stroke:#666660}.node-title{font:700 16px Arial,sans-serif;fill:#f1f1ed}.label{font-size:12px;fill:#b8b8b2}.meta{font-size:11px;fill:#92928c}.flow{fill:none;stroke:#8a8a84;stroke-width:2;marker-end:url(#arrow)}.flow-red{fill:none;stroke:#d9271c;stroke-width:2;marker-end:url(#arrow-red)}.flow-label{font:11px Consolas,monospace;fill:#d9271c}
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#0a0a0a"/><rect width="1200" height="675" fill="url(#grid)"/>
+  <text x="40" y="42" class="kicker">OPNSENSE / SQUID / CARP + PFSYNC</text>
+  <text x="40" y="79" class="title">Sécurité périmétrique et continuité de service</text>
+  <text x="1160" y="42" text-anchor="end" class="meta">TOPOLOGIE CIBLE · DENY-BY-DEFAULT</text>
+
+  <rect x="40" y="255" width="180" height="110" class="node"/>
+  <text x="130" y="291" text-anchor="middle" class="node-title">WAN / INTERNET</text>
+  <text x="130" y="318" text-anchor="middle" class="label">FLUX ENTRANTS</text>
+  <text x="130" y="342" text-anchor="middle" class="meta">PUBLICATIONS CONTRÔLÉES</text>
+  <circle cx="275" cy="310" r="27" fill="#0a0a0a" stroke="#666660"/>
+  <path d="M260 310H290M275 295V325" stroke="#b8b8b2"/>
+  <path d="M220 310H248" class="flow-red"/>
+  <path d="M302 310H320V215H350" class="flow-red"/>
+  <path d="M302 310H320V405H350" class="flow-red"/>
+
+  <rect x="350" y="145" width="250" height="140" fill="#d9271c"/>
+  <text x="475" y="181" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#0a0a0a">OPNSENSE · A</text>
+  <text x="475" y="208" text-anchor="middle" font-family="Consolas,monospace" font-size="12" fill="#0a0a0a">PARE-FEU PRINCIPAL</text>
+  <text x="475" y="234" text-anchor="middle" font-family="Consolas,monospace" font-size="12" font-weight="700" fill="#0a0a0a">CARP VIP · NAT · ACL</text>
+  <text x="475" y="260" text-anchor="middle" font-family="Consolas,monospace" font-size="11" fill="#0a0a0a">ÉTAT ACTIF</text>
+
+  <rect x="350" y="335" width="250" height="140" fill="#1d1d1d" stroke="#d9271c" stroke-width="2"/>
+  <text x="475" y="371" text-anchor="middle" class="node-title">OPNSENSE · B</text>
+  <text x="475" y="398" text-anchor="middle" class="label">PARE-FEU DE REPLI</text>
+  <text x="475" y="424" text-anchor="middle" class="flow-label">CARP VIP · NAT · ACL</text>
+  <text x="475" y="450" text-anchor="middle" class="meta">PRISE DE RELAIS</text>
+  <path d="M475 285V335" stroke="#f1f1ed" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="492" y="296" width="190" height="29" fill="#0a0a0a" stroke="#555550"/>
+  <text x="587" y="315" text-anchor="middle" class="meta">PFSYNC + SYNC CONFIG</text>
+
+  <path d="M600 205H665V180H800" class="flow"/>
+  <text x="631" y="166" class="meta">NAT + FILTRAGE</text>
+  <path d="M600 405H640V360H710" class="flow"/>
+  <path d="M790 360H800" class="flow"/>
+  <path d="M600 440H690V525H800" class="flow"/>
+  <text x="626" y="487" class="meta">ADMIN ISOLÉE</text>
+
+  <rect x="800" y="120" width="350" height="125" class="zone"/>
+  <text x="822" y="150" class="kicker">DMZ · SERVICES PUBLIÉS</text>
+  <text x="822" y="181" class="node-title">WEB / SERVICES EXTERNES</text>
+  <text x="822" y="207" class="label">PORTS AUTORISÉS UNIQUEMENT</text>
+  <text x="822" y="228" class="meta">AUCUN ACCÈS DIRECT AU LAN OU MGMT</text>
+
+  <rect x="640" y="315" width="150" height="90" fill="#0a0a0a" stroke="#d9271c"/>
+  <text x="715" y="346" text-anchor="middle" class="node-title">SQUID</text>
+  <text x="715" y="370" text-anchor="middle" class="flow-label">PROXY HTTP/S</text>
+  <text x="715" y="391" text-anchor="middle" class="meta">CONTRÔLE WEB</text>
+
+  <rect x="800" y="285" width="350" height="150" class="zone"/>
+  <text x="822" y="315" class="kicker">LAN · UTILISATEURS</text>
+  <text x="822" y="346" class="node-title">POSTES / VLAN MÉTIER</text>
+  <text x="822" y="372" class="label">SORTIE WEB VIA SQUID PROXY</text>
+  <text x="822" y="398" class="meta">ACL INTER-VLAN · JOURNALISATION</text>
+  <text x="822" y="419" class="meta">DMZ ET MGMT INJOIGNABLES PAR DÉFAUT</text>
+
+  <rect x="800" y="475" width="350" height="105" class="zone"/>
+  <text x="822" y="505" class="kicker">MGMT · ADMINISTRATION</text>
+  <text x="822" y="536" class="node-title">HTTPS · ACCÈS RESTREINT</text>
+  <text x="822" y="560" class="meta">VLAN DÉDIÉ · COMPTES NOMINATIFS · ACL</text>
+
+  <rect x="40" y="607" width="1120" height="1" fill="#363636"/>
+  <text x="40" y="635" class="meta">DÉPÔT · DIRDAYMI / ARCHITECTURE-OPNSENSE-AVEC-PROXY</text>
+  <text x="1160" y="635" text-anchor="end" class="flow-label">SEGMENTATION · PROXY · REDONDANCE</text>
+  <text x="40" y="658" class="meta">CARP FOURNIT L’ADRESSE VIRTUELLE ; PFSYNC SYNCHRONISE LES ÉTATS AFIN DE LIMITER L’INTERRUPTION DES SESSIONS.</text>
+</svg>

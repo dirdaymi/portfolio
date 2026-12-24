@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture AWS de supervision Zabbix</title>
+  <desc id="desc">Un VPC AWS 10.0.0.0/16 contient un sous-réseau public 10.0.1.0/24 avec un serveur Zabbix conteneurisé et deux agents Ubuntu et Windows Server.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#242424"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#8a8a84"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d9271c"/></marker>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#f1f1ed}.kicker,.label,.meta{font-family:Consolas,monospace}.kicker{font-size:12px;letter-spacing:2px;fill:#d9271c}.zone{fill:#141414;stroke:#666660;stroke-width:1.5}.node{fill:#202020;stroke:#666660}.node-title{font:700 15px Arial,sans-serif;fill:#f1f1ed}.label{font-size:12px;fill:#b8b8b2}.meta{font-size:11px;fill:#92928c}.flow{fill:none;stroke:#8a8a84;stroke-width:2;marker-end:url(#arrow)}.flow-red{fill:none;stroke:#d9271c;stroke-width:2;marker-end:url(#arrow-red)}.flow-label{font:11px Consolas,monospace;fill:#d9271c}.small-node{fill:#0a0a0a;stroke:#555550}
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#0a0a0a"/><rect width="1200" height="675" fill="url(#grid)"/>
+  <text x="40" y="42" class="kicker">AWS / ZABBIX / DOCKER COMPOSE</text>
+  <text x="40" y="79" class="title">Supervision centralisée d’un parc Linux et Windows</text>
+  <text x="1160" y="42" text-anchor="end" class="meta">RÉGION DU LAB · US-EAST-1</text>
+
+  <rect x="250" y="110" width="910" height="475" rx="2" fill="#101010" stroke="#d9271c" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <text x="275" y="140" class="kicker">VPC · ZABBIX-VPC · 10.0.0.0/16</text>
+  <rect x="280" y="158" width="850" height="395" class="zone"/>
+  <text x="302" y="185" class="label">PUBLIC-SUBNET · 10.0.1.0/24 · US-EAST-1A</text>
+
+  <rect x="35" y="225" width="180" height="130" class="node"/>
+  <text x="125" y="258" text-anchor="middle" class="node-title">ADMINISTRATEUR</text>
+  <text x="125" y="284" text-anchor="middle" class="label">SSH · RDP · HTTPS</text>
+  <text x="125" y="309" text-anchor="middle" class="meta">ACCÈS À RESTREINDRE</text>
+  <text x="125" y="330" text-anchor="middle" class="meta">À L’IP DE L’OPÉRATEUR</text>
+  <path d="M215 275H250" class="flow-red"/>
+  <path d="M250 275H285V245H400" class="flow-red"/>
+  <text x="226" y="221" class="flow-label">22 / 3389</text>
+  <text x="287" y="235" class="flow-label">80 / 443</text>
+
+  <rect x="400" y="205" width="500" height="160" fill="#1d1d1d" stroke="#d9271c" stroke-width="2"/>
+  <text x="422" y="233" class="node-title">LOUKI-ZABBIX-SERVER · 10.0.1.249</text>
+  <text x="878" y="233" text-anchor="end" class="flow-label">SG-ZABBIX-SERVER</text>
+  <text x="422" y="255" class="meta">UBUNTU 22.04 · EC2 T3.MICRO · DOCKER COMPOSE</text>
+  <rect x="422" y="276" width="140" height="64" class="small-node"/>
+  <text x="492" y="302" text-anchor="middle" class="label">ZABBIX SERVER</text>
+  <text x="492" y="324" text-anchor="middle" class="flow-label">TCP 10051</text>
+  <rect x="580" y="276" width="140" height="64" class="small-node"/>
+  <text x="650" y="302" text-anchor="middle" class="label">WEB / NGINX</text>
+  <text x="650" y="324" text-anchor="middle" class="flow-label">HTTP/S · 80 / 443</text>
+  <rect x="738" y="276" width="140" height="64" class="small-node"/>
+  <text x="808" y="302" text-anchor="middle" class="label">MYSQL</text>
+  <text x="808" y="324" text-anchor="middle" class="meta">VOLUME PERSISTANT</text>
+
+  <path d="M500 390V365H560V345" class="flow"/>
+  <path d="M780 390V365H760V345" class="flow"/>
+  <text x="505" y="383" class="meta">CHECKS PASSIFS · TCP 10050</text>
+  <text x="650" y="383" class="meta">AGENT ACTIF · TCP 10051</text>
+
+  <rect x="320" y="390" width="280" height="125" class="node"/>
+  <text x="340" y="420" class="node-title">CLIENT LINUX · 10.0.1.103</text>
+  <text x="340" y="446" class="label">UBUNTU 22.04 · ZABBIX AGENT 2</text>
+  <text x="340" y="471" class="meta">TCP 10050 · SSH DEPUIS LE SERVEUR</text>
+  <text x="340" y="495" class="flow-label">SG-ZABBIX-AGENTS</text>
+
+  <rect x="650" y="390" width="280" height="125" class="node"/>
+  <text x="670" y="420" class="node-title">CLIENT WINDOWS · 10.0.1.248</text>
+  <text x="670" y="446" class="label">WINDOWS SERVER 2022 · AGENT 2</text>
+  <text x="670" y="471" class="meta">TCP 10050 · RDP 3389</text>
+  <text x="670" y="495" class="flow-label">SG-ZABBIX-AGENTS</text>
+
+  <rect x="960" y="225" width="140" height="290" fill="#0a0a0a" stroke="#555550"/>
+  <text x="1030" y="253" text-anchor="middle" class="label">FLUX</text>
+  <text x="1030" y="276" text-anchor="middle" class="label">AUTORISÉS</text>
+  <text x="980" y="315" class="meta">HTTP/S → WEB</text>
+  <text x="980" y="344" class="meta">10051 → SERVER</text>
+  <text x="980" y="373" class="meta">10050 → AGENTS</text>
+  <text x="980" y="402" class="meta">SSH → LINUX</text>
+  <text x="980" y="431" class="meta">RDP → WINDOWS</text>
+  <text x="980" y="475" class="flow-label">SECURITY</text>
+  <text x="980" y="495" class="flow-label">GROUPS</text>
+
+  <rect x="40" y="607" width="1120" height="1" fill="#363636"/>
+  <text x="40" y="635" class="meta">SOURCE · DIRDAYMI / AWS-ZABBIX-MONITORING · TOPOLOGIE DU GUIDE D’INSTALLATION</text>
+  <text x="1160" y="635" text-anchor="end" class="flow-label">3 × EC2 · 1 VPC · 1 SUBNET · 2 SECURITY GROUPS</text>
+  <text x="40" y="658" class="meta">LE SERVEUR CENTRALISE LES MÉTRIQUES, LES HÔTES, LES TRIGGERS ET LES TABLEAUX DE BORD ZABBIX.</text>
+</svg>

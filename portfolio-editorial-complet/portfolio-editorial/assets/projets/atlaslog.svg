@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture logique AtlasLog</title>
+  <desc id="desc">Quatre zones de confiance MGMT, PROD, DMZ et EXT reliées par un pare-feu OPNsense. Les flux HTTPS, PostgreSQL, administration et journaux sont explicitement filtrés.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#242424" stroke-width="1"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#8a8a84"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d9271c"/></marker>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#f1f1ed}.kicker,.label,.meta{font-family:Consolas,monospace}.kicker{font-size:12px;letter-spacing:2px;fill:#d9271c}.zone{fill:#141414;stroke:#666660;stroke-width:1.5}.zone-title{font:700 18px Arial,sans-serif;fill:#f1f1ed}.label{font-size:12px;fill:#b8b8b2}.meta{font-size:11px;fill:#85857f}.node{fill:#202020;stroke:#555550}.node-title{font:700 14px Arial,sans-serif;fill:#f1f1ed}.flow{fill:none;stroke:#8a8a84;stroke-width:2;marker-end:url(#arrow)}.flow-red{fill:none;stroke:#d9271c;stroke-width:2;marker-end:url(#arrow-red)}.flow-label{font:11px Consolas,monospace;fill:#d9271c}.white{fill:#f1f1ed}.red{fill:#d9271c}
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#0a0a0a"/><rect width="1200" height="675" fill="url(#grid)"/>
+  <text x="40" y="42" class="kicker">ATLASLOG / ARCHITECTURE LOGIQUE</text>
+  <text x="40" y="79" class="title">Segmentation des zones et filtrage des flux</text>
+  <text x="1160" y="42" text-anchor="end" class="meta">10.100.0.0/24</text>
+
+  <path d="M340 205H390V292H450" class="flow-red"/>
+  <path d="M860 205H810V292H750" class="flow-red"/>
+  <path d="M340 475H398V360H450" class="flow"/>
+  <path d="M860 475H802V360H750" class="flow"/>
+  <path d="M700 382V585H1010V570" class="flow"/>
+  <text x="360" y="268" class="flow-label">NAT · TCP 443 → 8443</text>
+  <text x="764" y="268" class="flow-label">WEB → DB · TCP 5432</text>
+  <text x="363" y="413" class="meta">LOGS · TCP 1514</text>
+  <text x="724" y="413" class="meta">ADMIN · 22 / 443 / 3389</text>
+  <text x="780" y="578" class="meta">COLLECTE SIEM · TCP 1514 / SYSLOG 514</text>
+
+  <g>
+    <rect x="40" y="130" width="300" height="150" class="zone"/>
+    <text x="62" y="160" class="kicker">EXT · NON FIABLE</text>
+    <text x="62" y="187" class="zone-title">10.100.0.160/27</text>
+    <rect x="62" y="207" width="256" height="50" class="node"/>
+    <text x="80" y="229" class="node-title">atl-cli · 10.100.0.162</text>
+    <text x="80" y="247" class="meta">CLIENT EXTERNE / TESTS</text>
+  </g>
+
+  <g>
+    <rect x="860" y="110" width="300" height="190" class="zone"/>
+    <text x="882" y="140" class="kicker">DMZ · EXPOSÉE</text>
+    <text x="882" y="167" class="zone-title">10.100.0.64/27</text>
+    <rect x="882" y="187" width="256" height="40" class="node"/>
+    <text x="898" y="212" class="node-title">atl-web · .66 · NGINX TLS</text>
+    <rect x="882" y="238" width="256" height="40" class="node"/>
+    <text x="898" y="263" class="node-title">atl-db · .67 · POSTGRESQL</text>
+  </g>
+
+  <g>
+    <rect x="450" y="270" width="300" height="112" fill="#d9271c"/>
+    <text x="600" y="304" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#0a0a0a">OPNSENSE</text>
+    <text x="600" y="329" text-anchor="middle" font-family="Consolas,monospace" font-size="12" fill="#0a0a0a">.2 / .33 / .65 / .161</text>
+    <text x="600" y="352" text-anchor="middle" font-family="Consolas,monospace" font-size="12" font-weight="700" fill="#0a0a0a">DENY-BY-DEFAULT · NAT · IDS</text>
+  </g>
+
+  <g>
+    <rect x="40" y="400" width="300" height="150" class="zone"/>
+    <text x="62" y="430" class="kicker">PROD · INTERNE</text>
+    <text x="62" y="457" class="zone-title">10.100.0.32/27</text>
+    <rect x="62" y="477" width="256" height="50" class="node"/>
+    <text x="80" y="499" class="node-title">atl-dc · 10.100.0.34</text>
+    <text x="80" y="517" class="meta">AD DS · DNS · KERBEROS</text>
+  </g>
+
+  <g>
+    <rect x="860" y="390" width="300" height="180" class="zone"/>
+    <text x="882" y="420" class="kicker">MGMT · CONFIANCE HAUTE</text>
+    <text x="882" y="447" class="zone-title">10.100.0.0/27</text>
+    <rect x="882" y="467" width="256" height="36" class="node"/>
+    <text x="898" y="490" class="node-title">atl-siem · .3 · WAZUH</text>
+    <rect x="882" y="514" width="256" height="36" class="node"/>
+    <text x="898" y="537" class="node-title">atl-admin · .4 · ADMIN</text>
+  </g>
+
+  <rect x="40" y="596" width="1120" height="1" fill="#363636"/>
+  <text x="40" y="625" class="meta">SOURCE · ZALS_DOCUMENTATION / DOSSIER-ARCHITECTURE · FIGURE 2</text>
+  <text x="1160" y="625" text-anchor="end" class="flow-label">TOUT FLUX INTER-ZONE PASSE PAR OPNSENSE</text>
+  <text x="40" y="650" class="meta">WAZUH : tcp/1514 · OPNSENSE + SURICATA : syslog tcp/514 · ADMINISTRATION DEPUIS ATL-ADMIN UNIQUEMENT</text>
+</svg>

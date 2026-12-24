@@ -1,0 +1,6 @@
+# Le site statique est publié via GitHub Pages.
+# Vercel héberge uniquement la fonction de contact et les fichiers publics nécessaires.
+/node_modules/
+/.env
+/.env.example
+/.gitignore
