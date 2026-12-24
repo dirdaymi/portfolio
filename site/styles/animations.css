@@ -1,0 +1,78 @@
+/* Animations et transitions — respect prefers-reduced-motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Révélation au scroll */
+.reveler {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity var(--duree-lente) var(--courbe-edito),
+    transform var(--duree-lente) var(--courbe-edito);
+}
+
+.reveler.est-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Étiquettes flottantes */
+@keyframes flottement-doux {
+  0%, 100% { transform: translateY(0) rotate(var(--rotation, -3deg)); }
+  50% { transform: translateY(-8px) rotate(var(--rotation, -3deg)); }
+}
+
+.etiquette-flottante {
+  animation: flottement-doux 5s ease-in-out infinite;
+}
+
+.etiquette-flottante:nth-child(2) {
+  animation-delay: -1.5s;
+}
+
+.etiquette-flottante:nth-child(3) {
+  animation-delay: -3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etiquette-flottante {
+    animation: none;
+  }
+}
+
+/* Ligne de scan (chargement éditorial) */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline-chargement {
+  position: fixed;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--couleur-accent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: var(--z-max);
+}
+
+.scanline-chargement.est-actif {
+  opacity: 0.4;
+  animation: scanline 1.2s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline-chargement.est-actif {
+    animation: none;
+    opacity: 0;
+  }
+}

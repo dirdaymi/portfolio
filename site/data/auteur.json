@@ -1,0 +1,17 @@
+{
+  "id": "auteur-001",
+  "nom": "Abdel-Hamid Mahamat Louki",
+  "nom_affichage": "AM Louki",
+  "bio": "Élève ingénieur en génie informatique (4e année) à l'Université Mundiapolis, Casablanca. Passionné par la cybersécurité, l'architecture réseau et l'ingénierie des systèmes d'information. Curieux, rigoureux et orienté solutions.",
+  "bio_courte": "Ingénieur sécurité et réseaux en formation à Mundiapolis, Casablanca.",
+  "titre_metier": "Ingénieur Sécurité & Réseaux",
+  "avatar": "/assets/images/hero/portrait-hero.png",
+  "avatar_alt": "Portrait d'Abdel-Hamid Mahamat Louki",
+  "email": "am.louki@outlook.fr",
+  "site_web": "https://amlouki.fr",
+  "reseaux": {
+    "linkedin": "https://linkedin.com/in/amlouki"
+  },
+  "competences": ["Cybersécurité", "Réseaux", "Systèmes", "Python", "Pentest", "VLAN", "Cisco"],
+  "disponible": true
+}

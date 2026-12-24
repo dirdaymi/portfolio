@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — Administration | AM Louki</title>
+  <meta name="description" content="Accès à l'interface d'administration du portfolio éditorial.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#C8A84B">
+
+  <!-- Préconnexion -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/typographie.css">
+  <link rel="stylesheet" href="/styles/composants.css">
+  <link rel="stylesheet" href="/styles/animations.css">
+  <link rel="stylesheet" href="/styles/admin.css">
+</head>
+<body class="fond-papier corps-connexion">
+
+  <a href="#formulaire-connexion" class="saut-contenu">Aller au formulaire de connexion</a>
+
+  <!-- ══════════════════════════════════
+       PAGE CONNEXION
+  ══════════════════════════════════ -->
+  <main class="page-connexion" id="contenu-principal">
+
+    <!-- Colonne gauche — identité éditoriale -->
+    <div class="connexion-identite" aria-hidden="true">
+      <div class="connexion-identite__interieur">
+
+        <div class="connexion-logo">
+          <p class="logo-site">AM Louki</p>
+          <p class="connexion-logo__sous-titre label-ui">Interface d'Administration</p>
+        </div>
+
+        <div class="connexion-decoratif">
+          <div class="connexion-numero" aria-hidden="true">ADM</div>
+          <div class="separateur-editorial"></div>
+          <p class="connexion-tagline meta-editoriale">
+            Accès réservé aux administrateurs autorisés.
+          </p>
+        </div>
+
+        <!-- Tampons décoratifs -->
+        <div class="connexion-tampons" aria-hidden="true">
+          <span class="tampon" style="--rotation:-3deg; position:absolute; bottom:15%; left:10%;">CONFIDENTIEL</span>
+          <span class="tampon" style="--rotation:2deg; position:absolute; bottom:25%; right:10%; border-color:var(--couleur-accent); color:var(--couleur-accent-chaud);">ADMIN</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Colonne droite — formulaire -->
+    <div class="connexion-formulaire-zone">
+      <div class="connexion-formulaire-conteneur">
+
+        <!-- En-tête mobile uniquement -->
+        <div class="connexion-entete-mobile">
+          <a href="/" class="logo-site" aria-label="Retour à l'accueil">AM Louki</a>
+        </div>
+
+        <header class="connexion-entete">
+          <p class="label-ui meta-editoriale" aria-hidden="true">Administration</p>
+          <h1>Connexion</h1>
+          <p class="connexion-sous-titre">
+            Accédez à votre espace de gestion éditorial.
+          </p>
+        </header>
+
+        <!-- Zone messages système -->
+        <div
+          id="zone-message-connexion"
+          class="message-formulaire"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          hidden
+        ></div>
+
+        <!-- Formulaire de connexion -->
+        <form
+          id="formulaire-connexion"
+          class="formulaire-connexion"
+          novalidate
+          aria-label="Formulaire de connexion"
+        >
+
+          <!-- Champ email -->
+          <div class="champ-groupe">
+            <label for="champ-email" class="champ-label">
+              Adresse email
+            </label>
+            <div class="champ-contenant">
+              <i data-lucide="mail" class="champ-icone" aria-hidden="true"></i>
+              <input
+                type="email"
+                id="champ-email"
+                name="email"
+                class="champ-saisie"
+                placeholder="votre@email.fr"
+                autocomplete="email"
+                autocapitalize="none"
+                required
+                aria-required="true"
+                aria-describedby="erreur-champ-email"
+              >
+            </div>
+            <p id="erreur-champ-email" class="champ-erreur" hidden aria-live="assertive"></p>
+          </div>
+
+          <!-- Champ mot de passe -->
+          <div class="champ-groupe">
+            <div class="champ-label-ligne">
+              <label for="champ-mot-de-passe" class="champ-label">
+                Mot de passe
+              </label>
+              <a
+                href="#"
+                id="lien-mot-de-passe-oublie"
+                class="lien-oubli"
+                aria-label="Réinitialiser le mot de passe par email"
+              >
+                Mot de passe oublié ?
+              </a>
+            </div>
+            <div class="champ-contenant">
+              <i data-lucide="lock" class="champ-icone" aria-hidden="true"></i>
+              <input
+                type="password"
+                id="champ-mot-de-passe"
+                name="password"
+                class="champ-saisie champ-saisie--mdp"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+                aria-required="true"
+                aria-describedby="erreur-champ-mot-de-passe"
+              >
+              <button
+                type="button"
+                id="bouton-voir-mdp"
+                class="bouton-voir-mdp"
+                aria-label="Afficher le mot de passe"
+              >
+                <i data-lucide="eye-off" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="erreur-champ-mot-de-passe" class="champ-erreur" hidden aria-live="assertive"></p>
+          </div>
+
+          <!-- Bouton de soumission -->
+          <button
+            type="submit"
+            id="bouton-connexion"
+            class="bouton bouton--primaire bouton-connexion-submit"
+            aria-busy="false"
+          >
+            <span
+              id="spinner-connexion"
+              class="spinner"
+              aria-hidden="true"
+              hidden
+            ></span>
+            <span id="texte-bouton-connexion">Se connecter</span>
+            <i data-lucide="arrow-right" class="bouton__icone" aria-hidden="true"></i>
+          </button>
+
+        </form>
+
+        <!-- Retour au site public -->
+        <div class="connexion-pied">
+          <a href="/" class="lien-retour-site">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            Retour au site
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="/scripts/auth/connexion.js"></script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdel-Hamid Mahamat Louki | Ingénieur Sécurité &amp; Réseaux</title>
+  <meta name="description" content="Portfolio éditorial d'Abdel-Hamid Mahamat Louki, élève ingénieur en cybersécurité et réseaux à Casablanca. Projets, articles et contact.">
+  <meta name="author" content="Abdel-Hamid Mahamat Louki">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://amlouki.fr/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://amlouki.fr/">
+  <meta property="og:title" content="Abdel-Hamid Mahamat Louki | Ingénieur Sécurité &amp; Réseaux">
+  <meta property="og:description" content="Portfolio éditorial — cybersécurité, réseaux et ingénierie informatique.">
+  <meta property="og:image" content="https://amlouki.fr/assets/images/hero/portrait-hero.png">
+  <meta property="og:site_name" content="AM Louki — Portfolio Éditorial">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abdel-Hamid Mahamat Louki | Ingénieur Sécurité &amp; Réseaux">
+  <meta name="twitter:description" content="Portfolio éditorial — cybersécurité, réseaux et ingénierie informatique.">
+  <meta name="twitter:image" content="https://amlouki.fr/assets/images/hero/portrait-hero.png">
+
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#C8A84B">
+
+  <!-- Préconnexions performance -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+  <!-- Feuilles de style modulaires -->
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/typographie.css">
+  <link rel="stylesheet" href="/styles/grille.css">
+  <link rel="stylesheet" href="/styles/composants.css">
+  <link rel="stylesheet" href="/styles/halftone.css">
+  <link rel="stylesheet" href="/styles/animations.css">
+  <link rel="stylesheet" href="/styles/accueil.css">
+</head>
+<body class="fond-papier">
+
+  <!-- Scanline de chargement éditorial -->
+  <div id="scanline-chargement" class="scanline-chargement" aria-hidden="true"></div>
+
+  <!-- Sentinelle scroll pour ombre en-tête -->
+  <div id="sentinel-scroll" aria-hidden="true" style="position:absolute;top:0;height:1px;width:1px;pointer-events:none;"></div>
+
+  <!-- Lien d'évitement -->
+  <a href="#contenu-principal" class="saut-contenu">Aller au contenu principal</a>
+
+  <!-- ═══════════════════════════════════════
+       EN-TÊTE STICKY
+  ═══════════════════════════════════════ -->
+  <header id="en-tete-site" class="en-tete-site" role="banner">
+    <div class="conteneur en-tete-site__interieur">
+
+      <a href="/" class="logo-site" aria-label="Accueil — AM Louki Portfolio Éditorial">
+        AM Louki
+        <span>Portfolio Éditorial</span>
+      </a>
+
+      <nav id="nav-principale" class="nav-principale" aria-label="Navigation principale" role="navigation">
+        <ul role="list">
+          <li><a href="/" aria-current="page">Accueil</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions-en-tete">
+        <button
+          type="button"
+          id="bouton-theme"
+          class="bouton-theme"
+          aria-label="Activer le thème sombre"
+          aria-pressed="false"
+        >
+          <i data-lucide="sun" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          id="bouton-menu"
+          class="bouton-menu"
+          aria-expanded="false"
+          aria-controls="nav-principale"
+          aria-label="Ouvrir le menu de navigation"
+        >
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+
+        <a href="#contact" class="bouton bouton--primaire">
+          Me contacter
+          <i data-lucide="arrow-right" class="bouton__icone" aria-hidden="true"></i>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       CONTENU PRINCIPAL
+  ═══════════════════════════════════════ -->
+  <main id="contenu-principal">
+
+    <!-- ——— HERO ÉDITORIAL ——— -->
+    <section class="section-hero grain-anime" aria-labelledby="hero-titre">
+      <div class="conteneur hero-grille">
+
+        <!-- Colonne texte -->
+        <div class="hero-contenu">
+
+          <!-- Bandeau journal -->
+          <div class="hero-bandeau" role="doc-subtitle">
+            <time class="hero-bandeau__date meta-editoriale" datetime="2026-05-15">15 mai 2026</time>
+            <span class="hero-bandeau__edition label-ui">Edition n° 01 — Portfolio</span>
+            <span class="tampon" aria-label="Statut : disponible pour opportunités">Disponible</span>
+          </div>
+
+          <h1 id="hero-titre" class="hero-titre">
+            <span class="hero-titre__prenom label-ui">Abdel-Hamid</span>
+            Mahamat Louki
+          </h1>
+
+          <p class="hero-sous-titre">
+            Ingénieur Sécurité &amp; Réseaux
+          </p>
+
+          <p class="hero-lead lead">
+            Élève ingénieur en génie informatique (4<sup>e</sup> année)
+            à l'Université Mundiapolis, Casablanca. Passionné par la
+            cybersécurité, l'architecture réseau et l'ingénierie des
+            systèmes d'information.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/portfolio/" class="bouton bouton--primaire">
+              Voir le portfolio
+              <i data-lucide="briefcase" class="bouton__icone" aria-hidden="true"></i>
+            </a>
+            <a href="/blog/" class="bouton bouton--secondaire">
+              Lire le blog
+              <i data-lucide="book-open" class="bouton__icone" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <p class="hero-statut">
+            <span class="hero-statut__point" aria-hidden="true"></span>
+            <span>Ouvert aux opportunités professionnelles</span>
+          </p>
+
+        </div>
+
+        <!-- Colonne visuelle -->
+        <div class="hero-visuel halftone-overlay" aria-label="Portrait éditorial d'Abdel-Hamid Mahamat Louki">
+          <div id="hero-scene" class="hero-scene">
+
+            <!-- Calques papier superposés -->
+            <div class="hero-calque hero-calque--3" aria-hidden="true"></div>
+            <div class="hero-calque hero-calque--1 papier-dechire" aria-hidden="true"></div>
+            <div class="hero-calque hero-calque--2" aria-hidden="true"></div>
+
+            <!-- Taches d'encre décoratives -->
+            <div class="tache-encre" style="top:10%;left:5%;" aria-hidden="true"></div>
+            <div class="tache-encre" style="bottom:15%;right:8%;width:80px;height:80px;" aria-hidden="true"></div>
+
+            <!-- Portrait priorité PNG -->
+            <figure class="hero-portrait-conteneur">
+              <picture>
+                <source srcset="/assets/images/hero/portrait-hero.png" type="image/png">
+                <img
+                  src="/assets/images/hero/portrait-hero.svg"
+                  alt="Abdel-Hamid Mahamat Louki, portrait éditorial style journal vintage"
+                  class="hero-portrait"
+                  width="480"
+                  height="600"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </picture>
+            </figure>
+
+            <!-- Étiquettes papier flottantes -->
+            <div class="etiquette-papier etiquette-papier--cyber etiquette-flottante" style="--rotation:4deg;" aria-hidden="true">
+              <i data-lucide="shield" class="etiquette-papier__icone" aria-hidden="true"></i>
+              Cybersécurité
+            </div>
+            <div class="etiquette-papier etiquette-papier--reseau etiquette-flottante" style="--rotation:-5deg;" aria-hidden="true">
+              <i data-lucide="network" class="etiquette-papier__icone" aria-hidden="true"></i>
+              Réseaux
+            </div>
+            <div class="etiquette-papier etiquette-papier--dispo etiquette-flottante" style="--rotation:2deg;" aria-hidden="true">
+              <i data-lucide="circle-dot" class="etiquette-papier__icone" aria-hidden="true"></i>
+              Disponible
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ——— BANDEAU CHIFFRES ——— -->
+    <section class="section-chiffres" aria-labelledby="titre-chiffres">
+      <h2 id="titre-chiffres" class="sr-only">En chiffres</h2>
+      <div class="conteneur chiffres-grille">
+        <div class="chiffre-item reveler">
+          <span class="chiffre-item__valeur">4<sup>e</sup></span>
+          <span class="chiffre-item__label label-ui">Année ingénierie</span>
+        </div>
+        <div class="chiffre-separateur" aria-hidden="true"></div>
+        <div class="chiffre-item reveler">
+          <span class="chiffre-item__valeur">3+</span>
+          <span class="chiffre-item__label label-ui">Années expérience</span>
+        </div>
+        <div class="chiffre-separateur" aria-hidden="true"></div>
+        <div class="chiffre-item reveler">
+          <span class="chiffre-item__valeur">12+</span>
+          <span class="chiffre-item__label label-ui">Projets réalisés</span>
+        </div>
+        <div class="chiffre-separateur" aria-hidden="true"></div>
+        <div class="chiffre-item reveler">
+          <span class="chiffre-item__valeur">5+</span>
+          <span class="chiffre-item__label label-ui">Certifications</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——— A LA UNE ——— -->
+    <section class="section-une conteneur reveler" aria-labelledby="titre-une">
+      <header class="section-entete">
+        <div>
+          <p class="label-ui meta-editoriale">Rubrique</p>
+          <h2 id="titre-une">A la une</h2>
+        </div>
+        <a href="/portfolio/" class="bouton bouton--outline">
+          Tout voir
+          <i data-lucide="arrow-up-right" class="bouton__icone" aria-hidden="true"></i>
+        </a>
+      </header>
+
+      <div class="grille-cartes grille-cartes--3">
+        <article class="carte-editoriale reveler">
+          <a href="/portfolio/" class="carte-editoriale__lien">
+            <p class="carte-editoriale__numero" aria-hidden="true">01</p>
+            <div class="carte-editoriale__corps">
+              <span class="carte-editoriale__tag">Projet</span>
+              <h3 class="carte-editoriale__titre">Architecture réseau sécurisée</h3>
+              <p>Conception et déploiement d'une infrastructure réseau segmentée avec pare-feu et supervision continue.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="carte-editoriale reveler">
+          <a href="/portfolio/" class="carte-editoriale__lien">
+            <p class="carte-editoriale__numero" aria-hidden="true">02</p>
+            <div class="carte-editoriale__corps">
+              <span class="carte-editoriale__tag">Projet</span>
+              <h3 class="carte-editoriale__titre">Audit de sécurité applicative</h3>
+              <p>Analyse des vulnérabilités OWASP et recommandations de durcissement pour application web critique.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="carte-editoriale reveler">
+          <a href="/blog/" class="carte-editoriale__lien">
+            <p class="carte-editoriale__numero" aria-hidden="true">03</p>
+            <div class="carte-editoriale__corps">
+              <span class="carte-editoriale__tag">Article</span>
+              <h3 class="carte-editoriale__titre">Les fondamentaux du Zero Trust</h3>
+              <p>Introduction au modèle Zero Trust et son application dans les environnements hybrides modernes.</p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <hr class="separateur-editorial conteneur" aria-hidden="true">
+
+    <!-- ——— EXPERTISES ——— -->
+    <section class="section-expertises reveler" aria-labelledby="titre-expertises">
+      <div class="conteneur">
+        <header class="section-entete">
+          <div>
+            <p class="label-ui meta-editoriale">Competences</p>
+            <h2 id="titre-expertises">Domaines d'expertise</h2>
+          </div>
+        </header>
+
+        <ul class="liste-expertises" role="list">
+          <li class="expertise-item">
+            <i data-lucide="shield-check" class="expertise-item__icone" aria-hidden="true"></i>
+            <h3>Cybersécurité</h3>
+            <p>Pentest, durcissement des systèmes, gestion des identités et analyse de menaces avancées.</p>
+          </li>
+          <li class="expertise-item">
+            <i data-lucide="network" class="expertise-item__icone" aria-hidden="true"></i>
+            <h3>Réseaux</h3>
+            <p>Routing, switching, VLAN, VPN site-à-site et supervision d'infrastructure distribuée.</p>
+          </li>
+          <li class="expertise-item">
+            <i data-lucide="server" class="expertise-item__icone" aria-hidden="true"></i>
+            <h3>Systèmes</h3>
+            <p>Administration Linux et Windows Server, virtualisation VMware et conteneurisation Docker.</p>
+          </li>
+          <li class="expertise-item">
+            <i data-lucide="code-2" class="expertise-item__icone" aria-hidden="true"></i>
+            <h3>Développement</h3>
+            <p>Scripts d'automatisation Python/Bash, APIs REST et outils de sécurité sur mesure.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ——— CITATION EDITORIALE ——— -->
+    <section class="section-citation conteneur reveler" aria-labelledby="titre-citation">
+      <h2 id="titre-citation" class="sr-only">Citation</h2>
+      <div class="bloc-citation papier-dechire col-3-10">
+        <blockquote cite="https://www.schneier.com/">
+          <p>La sécurité n'est pas un produit, mais un processus continu d'adaptation face à l'évolution des menaces.</p>
+        </blockquote>
+        <cite>— Bruce Schneier, cryptographe</cite>
+      </div>
+    </section>
+
+    <!-- ——— APERCU BLOG ——— -->
+    <section class="section-apercu conteneur reveler" aria-labelledby="titre-apercu-blog">
+      <header class="section-entete">
+        <div>
+          <p class="label-ui meta-editoriale">Publications</p>
+          <h2 id="titre-apercu-blog">Derniers articles</h2>
+        </div>
+        <a href="/blog/" class="bouton bouton--outline">
+          Le blog
+          <i data-lucide="arrow-right" class="bouton__icone" aria-hidden="true"></i>
+        </a>
+      </header>
+
+      <article class="apercu-article">
+        <div class="apercu-article__image halftone-overlay" role="img" aria-label="Illustration éditoriale pour l'article Zero Trust 2026"></div>
+        <div class="apercu-article__texte">
+          <time class="meta-editoriale" datetime="2026-04-20">20 avril 2026</time>
+          <h3>Comprendre le modèle Zero Trust en 2026</h3>
+          <p class="lead">
+            Le Zero Trust remplace la confiance implicite par une vérification systématique de chaque accès réseau. Tour d'horizon des principes, architectures et outils disponibles.
+          </p>
+          <a href="/blog/" class="bouton bouton--primaire">
+            Lire l'article
+            <i data-lucide="arrow-right" class="bouton__icone" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ——— CONTACT ——— -->
+    <section id="contact" class="section-contact conteneur reveler" aria-labelledby="titre-contact">
+      <div class="contact-grille">
+        <div>
+          <p class="label-ui meta-editoriale">Correspondance</p>
+          <h2 id="titre-contact">Entrons en contact</h2>
+          <p class="lead">
+            Vous souhaitez collaborer sur un projet, discuter d'une opportunité ou simplement échanger ? Ecrivez-moi.
+          </p>
+        </div>
+
+        <div class="contact-cartes">
+          <a href="mailto:am.louki@outlook.fr" class="contact-carte">
+            <i data-lucide="mail" class="contact-carte__icone" aria-hidden="true"></i>
+            <div>
+              <span class="contact-carte__label">Courriel</span>
+              <span class="contact-carte__valeur">am.louki@outlook.fr</span>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/amlouki" class="contact-carte" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="linkedin" class="contact-carte__icone" aria-hidden="true"></i>
+            <div>
+              <span class="contact-carte__label">LinkedIn</span>
+              <span class="contact-carte__valeur">/in/amlouki</span>
+            </div>
+          </a>
+          <a href="/portfolio/" class="contact-carte">
+            <i data-lucide="folder-open" class="contact-carte__icone" aria-hidden="true"></i>
+            <div>
+              <span class="contact-carte__label">Portfolio</span>
+              <span class="contact-carte__valeur">Voir les projets</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       PIED DE PAGE
+  ═══════════════════════════════════════ -->
+  <footer class="pied-page" role="contentinfo">
+    <div class="conteneur pied-page__grille">
+
+      <div class="pied-page__colonne">
+        <p class="logo-site">AM Louki</p>
+        <p>Ingénieur Sécurité &amp; Réseaux — Portfolio éditorial.</p>
+        <p class="meta-editoriale">Université Mundiapolis, Casablanca</p>
+      </div>
+
+      <div class="pied-page__colonne">
+        <h3>Navigation</h3>
+        <nav class="pied-page__liens" aria-label="Navigation pied de page">
+          <a href="/">Accueil</a>
+          <a href="/portfolio/">Portfolio</a>
+          <a href="/blog/">Blog</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="pied-page__colonne">
+        <h3>Réseaux</h3>
+        <div class="pied-page__liens">
+          <a href="https://linkedin.com/in/amlouki" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="linkedin" aria-hidden="true"></i>
+            LinkedIn
+          </a>
+          <a href="mailto:am.louki@outlook.fr">
+            <i data-lucide="mail" aria-hidden="true"></i>
+            Courriel
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="conteneur pied-page__bas">
+      <p><small>&copy; <time datetime="2026">2026</time> Abdel-Hamid Mahamat Louki. Tous droits réservés.</small></p>
+      <p><small class="meta-editoriale">Conçu avec soin éditorial — HTML5, CSS3 &amp; JavaScript vanilla.</small></p>
+    </div>
+  </footer>
+
+  <!-- Données JSON-LD injectées dynamiquement -->
+  <script id="donnees-seo" type="application/json">
+  {
+    "description": "Portfolio éditorial d'Abdel-Hamid Mahamat Louki, ingénieur sécurité et réseaux à Casablanca.",
+    "auteur": {
+      "nom": "Abdel-Hamid Mahamat Louki",
+      "titre": "Ingénieur Sécurité & Réseaux",
+      "bio": "Élève ingénieur en génie informatique spécialisé en cybersécurité et réseaux à l'Université Mundiapolis.",
+      "email": "am.louki@outlook.fr",
+      "organisation": "Université Mundiapolis",
+      "reseaux": ["https://linkedin.com/in/amlouki"],
+      "competences": ["Cybersécurité", "Réseaux", "Systèmes", "Développement", "Pentest"]
+    }
+  }
+  </script>
+
+  <script type="module" src="/scripts/core/app.js"></script>
+</body>
+</html>

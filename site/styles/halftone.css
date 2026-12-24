@@ -1,0 +1,99 @@
+/* Effets halftone et textures d'imprimerie */
+
+.halftone-overlay {
+  position: relative;
+  isolation: isolate;
+}
+
+.halftone-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--halftone-point);
+  background-size: var(--halftone-taille);
+  opacity: 0.1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+
+@media (prefers-color-scheme: dark) {
+  .halftone-overlay::after {
+    mix-blend-mode: screen;
+    opacity: 0.06;
+  }
+}
+
+[data-theme='sombre'] .halftone-overlay::after {
+  mix-blend-mode: screen;
+  opacity: 0.06;
+}
+
+/* Grain animé */
+.grain-anime {
+  position: relative;
+}
+
+.grain-anime::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url('/assets/images/textures/grain.svg');
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 3;
+  animation: grain-mouvement 8s steps(10) infinite;
+}
+
+@keyframes grain-mouvement {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -3%); }
+  20% { transform: translate(3%, 1%); }
+  30% { transform: translate(-1%, 4%); }
+  40% { transform: translate(4%, -2%); }
+  50% { transform: translate(-3%, 2%); }
+  60% { transform: translate(2%, -4%); }
+  70% { transform: translate(-4%, 1%); }
+  80% { transform: translate(1%, 3%); }
+  90% { transform: translate(3%, -1%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-anime::before {
+    animation: none;
+    opacity: 0.04;
+  }
+}
+
+/* Texture papier jauni */
+.fond-papier {
+  background-color: var(--couleur-papier);
+  background-image:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--couleur-accent) 4%, transparent) 0%,
+      transparent 50%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      color-mix(in srgb, var(--couleur-encre) 3%, transparent) 28px,
+      color-mix(in srgb, var(--couleur-encre) 3%, transparent) 29px
+    );
+}
+
+/* Tache d'encre décorative */
+.tache-encre {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(ellipse, var(--couleur-encre) 0%, transparent 70%);
+  opacity: 0.04;
+  pointer-events: none;
+  border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%;
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres — Administration | AM Louki</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/typographie.css">
+  <link rel="stylesheet" href="/styles/composants.css">
+  <link rel="stylesheet" href="/styles/admin.css">
+  <link rel="stylesheet" href="/styles/admin-components.css">
+</head>
+<body>
+<a href="#contenu-admin" class="saut-contenu">Aller au contenu principal</a>
+<header class="barre-admin" role="banner">
+  <a href="/admin/" class="barre-admin__logo">AM Louki <span>Admin</span></a>
+  <div class="barre-admin__actions">
+    <span id="admin-email" class="barre-admin__utilisateur" aria-live="polite"></span>
+    <button type="button" id="bouton-deconnexion" class="bouton-deconnexion">
+      <i data-lucide="log-out" aria-hidden="true"></i> Déconnexion
+    </button>
+  </div>
+</header>
+<div class="mise-en-page-admin">
+  <nav class="nav-admin" aria-label="Navigation administration">
+    <div class="nav-admin__section">
+      <a href="/admin/" class="nav-admin__lien"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Tableau de bord</a>
+    </div>
+    <div class="nav-admin__section">
+      <p class="nav-admin__titre-section">Contenu</p>
+      <a href="/admin/articles/" class="nav-admin__lien"><i data-lucide="file-text" aria-hidden="true"></i>Articles</a>
+      <a href="/admin/portfolio/" class="nav-admin__lien"><i data-lucide="briefcase" aria-hidden="true"></i>Portfolio</a>
+    </div>
+    <div class="nav-admin__section">
+      <p class="nav-admin__titre-section">Gestion</p>
+      <a href="/admin/medias/" class="nav-admin__lien"><i data-lucide="image" aria-hidden="true"></i>Médias</a>
+      <a href="/admin/seo/" class="nav-admin__lien"><i data-lucide="search" aria-hidden="true"></i>SEO</a>
+      <a href="/admin/parametres/" class="nav-admin__lien actif" aria-current="page"><i data-lucide="settings" aria-hidden="true"></i>Paramètres</a>
+    </div>
+    <a href="/" class="nav-admin__lien" target="_blank" rel="noopener"><i data-lucide="external-link" aria-hidden="true"></i>Voir le site</a>
+  </nav>
+  <main id="contenu-admin" class="contenu-admin">
+    <header class="entete-page-admin">
+      <p class="label-ui meta-editoriale">Administration</p>
+      <h1>Paramètres du site</h1>
+    </header>
+
+    <form id="formulaire-parametres" novalidate>
+      <div style="display:grid;gap:var(--espace-6);max-width:700px;">
+
+        <!-- Identité -->
+        <section aria-labelledby="titre-identite">
+          <h2 id="titre-identite" class="sidebar-panel__titre" style="padding:var(--espace-3) 0;border-bottom:var(--bord-moyen);margin-bottom:var(--espace-5);">Identité du site</h2>
+          <div style="display:grid;gap:var(--espace-4);">
+            <div class="champ-groupe-sm">
+              <label for="nom-site" class="champ-label-sm">Nom du site</label>
+              <input type="text" id="nom-site" name="nom_site" class="champ-saisie" style="padding-left:var(--espace-4);" placeholder="AM Louki — Portfolio Éditorial">
+            </div>
+            <div class="champ-groupe-sm">
+              <label for="slogan-site" class="champ-label-sm">Slogan</label>
+              <input type="text" id="slogan-site" name="slogan_site" class="champ-saisie" style="padding-left:var(--espace-4);" placeholder="Ingénieur Sécurité & Réseaux">
+            </div>
+            <div class="champ-groupe-sm">
+              <label for="url-site" class="champ-label-sm">URL du site</label>
+              <input type="url" id="url-site" name="url_base" class="champ-saisie" style="padding-left:var(--espace-4);" placeholder="https://amlouki.fr">
+            </div>
+          </div>
+        </section>
+
+        <!-- Profil auteur -->
+        <section aria-labelledby="titre-auteur">
+          <h2 id="titre-auteur" class="sidebar-panel__titre" style="padding:var(--espace-3) 0;border-bottom:var(--bord-moyen);margin-bottom:var(--espace-5);">Profil auteur</h2>
+          <div style="display:grid;gap:var(--espace-4);">
+            <div class="champ-groupe-sm">
+              <label for="auteur-nom" class="champ-label-sm">Nom complet</label>
+              <input type="text" id="auteur-nom" class="champ-saisie" style="padding-left:var(--espace-4);">
+            </div>
+            <div class="champ-groupe-sm">
+              <label for="auteur-titre" class="champ-label-sm">Titre / Fonction</label>
+              <input type="text" id="auteur-titre" class="champ-saisie" style="padding-left:var(--espace-4);" placeholder="Ingénieur Sécurité & Réseaux">
+            </div>
+            <div class="champ-groupe-sm">
+              <label for="auteur-bio" class="champ-label-sm">Biographie courte</label>
+              <textarea id="auteur-bio" class="champ-saisie" style="padding-left:var(--espace-4);resize:vertical;" rows="3" placeholder="Présentation en 2–3 phrases..."></textarea>
+            </div>
+            <div class="champ-groupe-sm">
+              <label for="auteur-email" class="champ-label-sm">Email de contact</label>
+              <input type="email" id="auteur-email" class="champ-saisie" style="padding-left:var(--espace-4);">
+            </div>
+            <div class="champ-groupe-sm">
+              <label for="auteur-linkedin" class="champ-label-sm">LinkedIn</label>
+              <input type="url" id="auteur-linkedin" class="champ-saisie" style="padding-left:var(--espace-4);" placeholder="https://linkedin.com/in/...">
+            </div>
+          </div>
+        </section>
+
+        <!-- Blog -->
+        <section aria-labelledby="titre-blog-params">
+          <h2 id="titre-blog-params" class="sidebar-panel__titre" style="padding:var(--espace-3) 0;border-bottom:var(--bord-moyen);margin-bottom:var(--espace-5);">Blog</h2>
+          <div style="display:grid;gap:var(--espace-4);">
+            <div class="champ-groupe-sm">
+              <label for="articles-par-page" class="champ-label-sm">Articles par page</label>
+              <input type="number" id="articles-par-page" name="articles_par_page" class="champ-saisie" style="padding-left:var(--espace-4);width:120px;" min="1" max="50" value="9">
+            </div>
+          </div>
+        </section>
+
+        <!-- Technique -->
+        <section aria-labelledby="titre-technique">
+          <h2 id="titre-technique" class="sidebar-panel__titre" style="padding:var(--espace-3) 0;border-bottom:var(--bord-moyen);margin-bottom:var(--espace-5);">Technique</h2>
+          <div style="display:grid;gap:var(--espace-4);">
+            <div class="champ-groupe-sm">
+              <label for="ga-id" class="champ-label-sm">Google Analytics ID</label>
+              <input type="text" id="ga-id" name="google_analytics" class="champ-saisie" style="padding-left:var(--espace-4);font-family:var(--police-mono);" placeholder="G-XXXXXXXXXX">
+            </div>
+            <div>
+              <p class="champ-label-sm" style="margin-bottom:var(--espace-3);">Mode stockage</p>
+              <div style="display:flex;gap:var(--espace-4);">
+                <label style="display:flex;align-items:center;gap:var(--espace-2);font-size:var(--taille-sm);cursor:pointer;">
+                  <input type="radio" name="mode" value="local" id="mode-local"> Local JSON
+                </label>
+                <label style="display:flex;align-items:center;gap:var(--espace-2);font-size:var(--taille-sm);cursor:pointer;">
+                  <input type="radio" name="mode" value="supabase" id="mode-supabase"> Supabase
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div style="padding-top:var(--espace-5);border-top:var(--bord-fin);display:flex;gap:var(--espace-3);">
+          <button type="submit" class="btn-admin btn-admin--primaire">
+            <i data-lucide="save" aria-hidden="true"></i> Enregistrer les paramètres
+          </button>
+          <button type="button" id="btn-annuler" class="btn-admin btn-admin--outline">Annuler</button>
+        </div>
+      </div>
+    </form>
+  </main>
+</div>
+<script type="module" src="/scripts/admin/parametres-page.js"></script>
+</body>
+</html>

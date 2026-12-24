@@ -1,0 +1,521 @@
+/* =============================================================
+   ADMIN — Styles interface d'administration
+   Dépend de : tokens.css, composants.css
+   ============================================================= */
+
+/* ——— PAGE CONNEXION ——— */
+
+.corps-connexion {
+  min-height: 100vh;
+  display: flex;
+}
+
+.page-connexion {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .page-connexion {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-connexion {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+/* Colonne identité éditoriale */
+.connexion-identite {
+  display: none;
+  position: relative;
+  background: var(--couleur-encre);
+  color: var(--couleur-papier);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .connexion-identite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Texture de fond sur la colonne sombre */
+.connexion-identite::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at center,
+    var(--couleur-encre) 1px,
+    transparent 1px
+  );
+  background-size: 4px 4px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.connexion-identite__interieur {
+  position: relative;
+  z-index: 1;
+  padding: var(--espace-8);
+  width: 100%;
+  max-width: 360px;
+}
+
+.connexion-logo .logo-site {
+  color: var(--couleur-papier);
+  font-size: var(--taille-2xl);
+}
+
+.connexion-logo .logo-site span,
+.connexion-logo__sous-titre {
+  color: var(--couleur-accent);
+  display: block;
+  margin-top: var(--espace-2);
+}
+
+.connexion-decoratif {
+  margin-top: var(--espace-8);
+}
+
+.connexion-numero {
+  font-family: var(--police-titre);
+  font-size: var(--taille-4xl);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--couleur-papier) 10%, transparent);
+  user-select: none;
+}
+
+.connexion-decoratif .separateur-editorial {
+  border-top-color: color-mix(in srgb, var(--couleur-papier) 20%, transparent);
+  margin-block: var(--espace-5);
+}
+
+.connexion-tagline {
+  color: color-mix(in srgb, var(--couleur-papier) 60%, transparent);
+}
+
+.connexion-tampons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Colonne formulaire */
+.connexion-formulaire-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espace-6);
+  background: var(--couleur-papier);
+}
+
+.connexion-formulaire-conteneur {
+  width: 100%;
+  max-width: 420px;
+}
+
+.connexion-entete-mobile {
+  display: block;
+  margin-bottom: var(--espace-6);
+}
+
+@media (min-width: 768px) {
+  .connexion-entete-mobile {
+    display: none;
+  }
+}
+
+.connexion-entete {
+  margin-bottom: var(--espace-6);
+}
+
+.connexion-entete h1 {
+  font-size: clamp(var(--taille-xl), 6vw, var(--taille-2xl));
+  margin-block: var(--espace-2) var(--espace-3);
+}
+
+.connexion-sous-titre {
+  color: var(--gris-4);
+  font-size: var(--taille-sm);
+}
+
+/* Messages système */
+.message-formulaire {
+  padding: var(--espace-3) var(--espace-4);
+  border: var(--bord-fin);
+  margin-bottom: var(--espace-5);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-sm);
+  letter-spacing: 0.05em;
+}
+
+.message-formulaire--erreur {
+  border-color: var(--couleur-erreur);
+  background: color-mix(in srgb, var(--couleur-erreur) 8%, var(--couleur-papier));
+  color: var(--couleur-erreur);
+}
+
+.message-formulaire--succes {
+  border-color: var(--couleur-succes);
+  background: color-mix(in srgb, var(--couleur-succes) 8%, var(--couleur-papier));
+  color: var(--couleur-succes);
+}
+
+.message-formulaire--info {
+  border-color: var(--couleur-info);
+  background: color-mix(in srgb, var(--couleur-info) 8%, var(--couleur-papier));
+  color: var(--couleur-info);
+}
+
+/* Formulaire */
+.formulaire-connexion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+}
+
+.champ-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+
+.champ-label {
+  font-family: var(--police-condensee);
+  font-size: var(--taille-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.champ-label-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+
+.champ-contenant {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.champ-icone {
+  position: absolute;
+  left: var(--espace-3);
+  width: 1rem;
+  height: 1rem;
+  color: var(--gris-4);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.champ-saisie {
+  width: 100%;
+  padding: var(--espace-3) var(--espace-4) var(--espace-3) calc(var(--espace-3) + 1rem + var(--espace-3));
+  border: var(--bord-moyen);
+  background: var(--couleur-papier);
+  color: var(--couleur-encre);
+  font-family: var(--police-corps);
+  font-size: var(--taille-base);
+  transition: border-color var(--duree-rapide) var(--courbe-edito),
+              box-shadow var(--duree-rapide) var(--courbe-edito);
+}
+
+.champ-saisie:focus {
+  outline: none;
+  border-color: var(--couleur-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--couleur-accent) 20%, transparent);
+}
+
+.champ-saisie[aria-invalid="true"] {
+  border-color: var(--couleur-erreur);
+}
+
+.champ-saisie--mdp {
+  padding-right: 2.75rem;
+}
+
+.bouton-voir-mdp {
+  position: absolute;
+  right: var(--espace-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--gris-4);
+  transition: color var(--duree-rapide);
+}
+
+.bouton-voir-mdp:hover {
+  color: var(--couleur-encre);
+}
+
+.bouton-voir-mdp svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.champ-erreur {
+  font-family: var(--police-condensee);
+  font-size: var(--taille-xs);
+  letter-spacing: 0.05em;
+  color: var(--couleur-erreur);
+}
+
+.lien-oubli {
+  font-family: var(--police-condensee);
+  font-size: var(--taille-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris-4);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color var(--duree-rapide);
+}
+
+.lien-oubli:hover {
+  color: var(--couleur-accent-chaud);
+}
+
+/* Bouton soumission */
+.bouton-connexion-submit {
+  width: 100%;
+  justify-content: center;
+  padding-block: var(--espace-4);
+  font-size: var(--taille-base);
+  margin-top: var(--espace-2);
+  position: relative;
+}
+
+.bouton-connexion-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Spinner de chargement */
+.spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid color-mix(in srgb, var(--couleur-encre) 30%, transparent);
+  border-top-color: var(--couleur-encre);
+  border-radius: 50%;
+  animation: rotation-spinner 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes rotation-spinner {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2s; }
+}
+
+/* Pied du formulaire */
+.connexion-pied {
+  margin-top: var(--espace-6);
+  padding-top: var(--espace-5);
+  border-top: var(--bord-fin);
+  display: flex;
+  justify-content: center;
+}
+
+.lien-retour-site {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-2);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gris-4);
+  transition: color var(--duree-rapide);
+}
+
+.lien-retour-site:hover {
+  color: var(--couleur-encre);
+}
+
+.lien-retour-site svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* ——— BARRE ADMIN (en-tête interface CMS) ——— */
+
+.barre-admin {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-flottant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-4);
+  padding: var(--espace-3) var(--espace-5);
+  background: var(--couleur-encre);
+  color: var(--couleur-papier);
+  border-bottom: 3px solid var(--couleur-accent);
+}
+
+.barre-admin__logo {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: var(--taille-md);
+  text-decoration: none;
+  color: var(--couleur-papier);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.barre-admin__logo span {
+  display: inline-block;
+  margin-left: var(--espace-2);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-xs);
+  letter-spacing: 0.2em;
+  color: var(--couleur-accent);
+  vertical-align: middle;
+}
+
+.barre-admin__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+.barre-admin__utilisateur {
+  font-family: var(--police-condensee);
+  font-size: var(--taille-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--couleur-papier) 70%, transparent);
+}
+
+.bouton-deconnexion {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-2);
+  padding: var(--espace-2) var(--espace-3);
+  border: 1px solid color-mix(in srgb, var(--couleur-papier) 20%, transparent);
+  color: var(--couleur-papier);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background var(--duree-rapide), border-color var(--duree-rapide);
+}
+
+.bouton-deconnexion:hover {
+  background: color-mix(in srgb, var(--couleur-papier) 10%, transparent);
+  border-color: color-mix(in srgb, var(--couleur-papier) 40%, transparent);
+}
+
+.bouton-deconnexion svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* ——— LAYOUT ADMIN ——— */
+
+.mise-en-page-admin {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 3.5rem);
+}
+
+@media (max-width: 1023px) {
+  .mise-en-page-admin {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar navigation */
+.nav-admin {
+  background: color-mix(in srgb, var(--couleur-encre) 5%, var(--couleur-papier));
+  border-right: var(--bord-fin);
+  padding: var(--espace-5) 0;
+  overflow-y: auto;
+}
+
+.nav-admin__section {
+  margin-bottom: var(--espace-5);
+}
+
+.nav-admin__titre-section {
+  padding: var(--espace-2) var(--espace-5);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gris-4);
+}
+
+.nav-admin__lien {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  padding: var(--espace-3) var(--espace-5);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-sm);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--gris-3);
+  border-left: 3px solid transparent;
+  transition: background var(--duree-rapide), color var(--duree-rapide),
+              border-color var(--duree-rapide);
+}
+
+.nav-admin__lien:hover {
+  background: color-mix(in srgb, var(--couleur-encre) 5%, transparent);
+  color: var(--couleur-encre);
+}
+
+.nav-admin__lien[aria-current="page"],
+.nav-admin__lien.actif {
+  border-left-color: var(--couleur-accent);
+  color: var(--couleur-encre);
+  background: color-mix(in srgb, var(--couleur-accent) 8%, transparent);
+  font-weight: 700;
+}
+
+.nav-admin__lien svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* Zone contenu admin */
+.contenu-admin {
+  padding: var(--espace-6);
+  overflow-y: auto;
+}
+
+.entete-page-admin {
+  margin-bottom: var(--espace-7);
+  padding-bottom: var(--espace-5);
+  border-bottom: var(--bord-moyen);
+}
+
+.entete-page-admin h1 {
+  font-size: clamp(var(--taille-lg), 4vw, var(--taille-2xl));
+  margin-top: var(--espace-2);
+}

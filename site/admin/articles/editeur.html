@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Éditeur d'article — Administration | AM Louki</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/typographie.css">
+  <link rel="stylesheet" href="/styles/composants.css">
+  <link rel="stylesheet" href="/styles/admin.css">
+  <link rel="stylesheet" href="/styles/admin-components.css">
+  <style>
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    .editeur-barre-outils { top: 0; }
+    .mise-en-page-admin { flex: 1; }
+  </style>
+</head>
+<body>
+<a href="#zone-editeur" class="saut-contenu">Aller à l'éditeur</a>
+
+<!-- Barre éditeur (sticky) -->
+<div class="editeur-barre-outils" role="toolbar" aria-label="Actions de l'éditeur">
+  <div class="editeur-barre-outils__gauche">
+    <a href="/admin/articles/" class="btn-admin btn-admin--outline btn-admin--petit" style="border-color:rgba(255,255,255,0.2);color:var(--couleur-papier);">
+      <i data-lucide="arrow-left" aria-hidden="true"></i> Retour
+    </a>
+    <span id="editeur-statut" class="editeur-statut">Brouillon</span>
+  </div>
+  <div class="editeur-barre-outils__droite">
+    <button type="button" id="btn-apercu" class="btn-admin btn-admin--outline btn-admin--petit" style="border-color:rgba(255,255,255,0.2);color:var(--couleur-papier);">
+      <i data-lucide="eye" aria-hidden="true"></i> Aperçu
+    </button>
+    <button type="button" id="btn-enregistrer" class="btn-admin btn-admin--outline btn-admin--petit" style="border-color:rgba(255,255,255,0.2);color:var(--couleur-papier);">
+      <i data-lucide="save" aria-hidden="true"></i> Enregistrer
+    </button>
+    <button type="button" id="btn-publier" class="btn-admin btn-admin--accent btn-admin--petit">
+      <i data-lucide="send" aria-hidden="true"></i> Publier
+    </button>
+  </div>
+</div>
+
+<div class="mise-en-page-admin" style="grid-template-columns:240px 1fr;">
+  <!-- Nav -->
+  <nav class="nav-admin" aria-label="Navigation administration">
+    <div class="nav-admin__section">
+      <a href="/admin/" class="nav-admin__lien"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Tableau de bord</a>
+    </div>
+    <div class="nav-admin__section">
+      <p class="nav-admin__titre-section">Contenu</p>
+      <a href="/admin/articles/" class="nav-admin__lien"><i data-lucide="file-text" aria-hidden="true"></i>Articles</a>
+      <a href="/admin/articles/editeur.html" class="nav-admin__lien actif"><i data-lucide="plus-circle" aria-hidden="true"></i>Éditeur</a>
+      <a href="/admin/portfolio/" class="nav-admin__lien"><i data-lucide="briefcase" aria-hidden="true"></i>Portfolio</a>
+    </div>
+    <div class="nav-admin__section">
+      <a href="/admin/medias/" class="nav-admin__lien"><i data-lucide="image" aria-hidden="true"></i>Médias</a>
+      <a href="/admin/seo/" class="nav-admin__lien"><i data-lucide="search" aria-hidden="true"></i>SEO</a>
+      <a href="/admin/parametres/" class="nav-admin__lien"><i data-lucide="settings" aria-hidden="true"></i>Paramètres</a>
+    </div>
+  </nav>
+
+  <!-- Zone éditeur -->
+  <main class="contenu-admin" id="zone-editeur-conteneur">
+    <div class="editeur-grille">
+
+      <!-- Principal -->
+      <div class="editeur-principal">
+
+        <!-- Titre -->
+        <div>
+          <label for="titre-article" class="champ-label-sm" style="display:block;margin-bottom:var(--espace-2);">Titre de l'article</label>
+          <input
+            type="text"
+            id="titre-article"
+            class="champ-saisie"
+            placeholder="Saisissez le titre de l'article..."
+            style="padding-left:var(--espace-4);font-size:var(--taille-lg);font-family:var(--police-titre);font-weight:700;"
+            aria-required="true"
+          >
+        </div>
+
+        <!-- Sous-titre -->
+        <div>
+          <label for="sous-titre-article" class="champ-label-sm" style="display:block;margin-bottom:var(--espace-2);">Sous-titre <span style="color:var(--gris-4)">(optionnel)</span></label>
+          <input type="text" id="sous-titre-article" class="champ-saisie" style="padding-left:var(--espace-4);" placeholder="Accroche ou sous-titre éditorial">
+        </div>
+
+        <!-- Toolbar formatage -->
+        <div class="toolbar-formatage" role="toolbar" aria-label="Outils de mise en forme" aria-controls="corps-editeur">
+          <button type="button" class="btn-toolbar" data-cmd="bold" title="Gras (Ctrl+B)" aria-label="Gras">
+            <i data-lucide="bold" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn-toolbar" data-cmd="italic" title="Italique (Ctrl+I)" aria-label="Italique">
+            <i data-lucide="italic" aria-hidden="true"></i>
+          </button>
+          <div class="toolbar-sep" aria-hidden="true"></div>
+          <button type="button" class="btn-toolbar" data-cmd="h2" title="Titre H2" aria-label="Titre de section">H2</button>
+          <button type="button" class="btn-toolbar" data-cmd="h3" title="Titre H3" aria-label="Sous-titre">H3</button>
+          <div class="toolbar-sep" aria-hidden="true"></div>
+          <button type="button" class="btn-toolbar" data-cmd="insertUnorderedList" title="Liste à puces" aria-label="Liste à puces">
+            <i data-lucide="list" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn-toolbar" data-cmd="insertOrderedList" title="Liste numérotée" aria-label="Liste numérotée">
+            <i data-lucide="list-ordered" aria-hidden="true"></i>
+          </button>
+          <div class="toolbar-sep" aria-hidden="true"></div>
+          <button type="button" class="btn-toolbar" data-cmd="blockquote" title="Citation" aria-label="Citation">
+            <i data-lucide="quote" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn-toolbar" data-cmd="code" title="Code" aria-label="Code inline">
+            <i data-lucide="code" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn-toolbar" data-cmd="pre" title="Bloc de code" aria-label="Bloc de code">
+            <i data-lucide="terminal" aria-hidden="true"></i>
+          </button>
+          <div class="toolbar-sep" aria-hidden="true"></div>
+          <button type="button" class="btn-toolbar" data-cmd="createLink" title="Insérer un lien" aria-label="Insérer un lien">
+            <i data-lucide="link" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn-toolbar" data-cmd="insererImage" title="Insérer une image" aria-label="Insérer une image">
+            <i data-lucide="image" aria-hidden="true"></i>
+          </button>
+          <div class="toolbar-sep" aria-hidden="true"></div>
+          <button type="button" class="btn-toolbar" data-cmd="removeFormat" title="Effacer la mise en forme" aria-label="Effacer le formatage">
+            <i data-lucide="eraser" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Zone éditable -->
+        <div
+          id="corps-editeur"
+          class="zone-editeur"
+          contenteditable="true"
+          role="textbox"
+          aria-multiline="true"
+          aria-label="Corps de l'article"
+          data-placeholder="Commencez à écrire votre article ici..."
+          spellcheck="true"
+          lang="fr"
+        ></div>
+
+        <!-- Extrait -->
+        <div>
+          <label for="extrait-article" class="champ-label-sm" style="display:block;margin-bottom:var(--espace-2);">Extrait <span id="compteur-extrait" class="compteur-caracteres"></span></label>
+          <textarea id="extrait-article" class="champ-saisie champ-textarea-sm" rows="3" placeholder="Résumé court de l'article (affiché dans les listes)..." maxlength="250" style="padding-left:var(--espace-4);resize:vertical;"></textarea>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="editeur-sidebar" aria-label="Options de l'article">
+
+        <!-- Publication -->
+        <div class="sidebar-panel">
+          <div class="sidebar-panel__titre">Publication</div>
+          <div class="sidebar-panel__corps">
+            <div class="champ-groupe-sm">
+              <label for="statut-article" class="champ-label-sm">Statut</label>
+              <select id="statut-article" class="champ-saisie-sm">
+                <option value="brouillon">Brouillon</option>
+                <option value="publie">Publié</option>
+                <option value="archive">Archivé</option>
+              </select>
+            </div>
+            <div class="champ-groupe-sm">
+              <label for="date-publication" class="champ-label-sm">Date de publication</label>
+              <input type="datetime-local" id="date-publication" class="champ-saisie-sm">
+            </div>
+            <div class="toggle-groupe">
+              <span class="toggle-label">Épingler</span>
+              <label class="toggle">
+                <input type="checkbox" id="epingle-article">
+                <span class="toggle__piste"><span class="toggle__poignee"></span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Couverture -->
+        <div class="sidebar-panel">
+          <div class="sidebar-panel__titre">Image de couverture</div>
+          <div class="sidebar-panel__corps">
+            <div id="apercu-couverture" class="apercu-couverture" role="button" tabindex="0" aria-label="Sélectionner une image de couverture">
+              <div class="apercu-couverture__placeholder">
+                <i data-lucide="image-plus" aria-hidden="true"></i>
+                <span>Sélectionner</span>
+              </div>
+            </div>
+            <input type="text" id="url-couverture" class="champ-saisie-sm" placeholder="URL de l'image..." aria-label="URL image de couverture">
+            <input type="text" id="alt-couverture" class="champ-saisie-sm" placeholder="Texte alternatif..." aria-label="Texte alternatif de l'image">
+            <button type="button" id="btn-mediatheque" class="btn-admin btn-admin--outline" style="width:100%;justify-content:center;">
+              <i data-lucide="folder-open" aria-hidden="true"></i> Médiathèque
+            </button>
+          </div>
+        </div>
+
+        <!-- Catégorie / Tags -->
+        <div class="sidebar-panel">
+          <div class="sidebar-panel__titre">Classification</div>
+          <div class="sidebar-panel__corps">
+            <div class="champ-groupe-sm">
+              <label for="categorie-article" class="champ-label-sm">Catégorie</label>
+              <select id="categorie-article" class="champ-saisie-sm">
+                <option value="">Aucune catégorie</option>
+              </select>
+            </div>
+            <div class="champ-groupe-sm">
+              <label for="tags-article" class="champ-label-sm">Tags <span style="color:var(--gris-4)">(virgule)</span></label>
+              <input type="text" id="tags-article" class="champ-saisie-sm" placeholder="zero-trust, securite, reseau">
+            </div>
+          </div>
+        </div>
+
+        <!-- SEO -->
+        <div class="sidebar-panel">
+          <div class="sidebar-panel__titre">SEO</div>
+          <div class="sidebar-panel__corps">
+            <div class="champ-groupe-sm">
+              <label for="seo-titre" class="champ-label-sm">Titre SEO <span id="compteur-seo-titre" class="compteur-caracteres"></span></label>
+              <input type="text" id="seo-titre" class="champ-saisie-sm" placeholder="Titre optimisé (50–60 car.)" maxlength="70" aria-describedby="compteur-seo-titre">
+            </div>
+            <div class="champ-groupe-sm">
+              <label for="seo-description" class="champ-label-sm">Méta description <span id="compteur-seo-desc" class="compteur-caracteres"></span></label>
+              <textarea id="seo-description" class="champ-saisie-sm champ-textarea-sm" rows="3" placeholder="Description (120–160 car.)" maxlength="200" aria-describedby="compteur-seo-desc"></textarea>
+            </div>
+            <div class="toggle-groupe">
+              <span class="toggle-label">Noindex</span>
+              <label class="toggle">
+                <input type="checkbox" id="seo-noindex">
+                <span class="toggle__piste"><span class="toggle__poignee"></span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slug -->
+        <div class="sidebar-panel">
+          <div class="sidebar-panel__titre">URL</div>
+          <div class="sidebar-panel__corps">
+            <div class="champ-groupe-sm">
+              <label for="slug-article" class="champ-label-sm">Slug</label>
+              <input type="text" id="slug-article" class="champ-saisie-sm" placeholder="mon-article" style="font-family:var(--police-mono);font-size:var(--taille-xs);">
+            </div>
+            <p class="meta-editoriale" id="apercu-url" style="font-size:var(--taille-xs);color:var(--gris-4);word-break:break-all;">/blog/article.html?slug=</p>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script type="module" src="/scripts/admin/editeur-article.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-labelledby="portrait-titre">
+  <title id="portrait-titre">Abdel-Hamid Mahamat Louki assis sur une chaise avec un ordinateur portable</title>
+  <defs>
+    <pattern id="halftone" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#0A0A0A" opacity="0.15"/>
+    </pattern>
+    <linearGradient id="ombre" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0A0A0A" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <!-- Chaise -->
+  <rect x="100" y="380" width="280" height="12" fill="#0A0A0A" opacity="0.9"/>
+  <path d="M130 392 L130 520 L150 520 L150 420 L330 420 L330 520 L350 520 L350 392 Z" fill="#1A1A1A"/>
+  <rect x="120" y="400" width="20" height="120" fill="#2D2D2D"/>
+  <rect x="340" y="400" width="20" height="120" fill="#2D2D2D"/>
+  <!-- Ordinateur portable -->
+  <rect x="200" y="340" width="160" height="100" rx="4" fill="#0A0A0A"/>
+  <rect x="208" y="348" width="144" height="80" fill="#C8A84B" opacity="0.3"/>
+  <path d="M190 440 L370 440 L380 455 L180 455 Z" fill="#2D2D2D"/>
+  <!-- Corps -->
+  <ellipse cx="240" cy="300" rx="55" ry="70" fill="#0A0A0A"/>
+  <!-- Bras gauche -->
+  <path d="M185 310 Q160 350 200 370" stroke="#0A0A0A" stroke-width="28" fill="none" stroke-linecap="round"/>
+  <!-- Bras droit sur clavier -->
+  <path d="M295 310 Q320 340 280 360" stroke="#0A0A0A" stroke-width="24" fill="none" stroke-linecap="round"/>
+  <!-- Jambes -->
+  <path d="M210 370 L200 420 M270 370 L280 420" stroke="#0A0A0A" stroke-width="32" stroke-linecap="round"/>
+  <!-- T�te -->
+  <ellipse cx="240" cy="200" rx="48" ry="55" fill="#0A0A0A"/>
+  <!-- Cheveux -->
+  <path d="M195 195 Q240 150 285 195 Q275 170 240 165 Q205 170 195 195" fill="#0A0A0A"/>
+  <!-- Halftone sur portrait -->
+  <ellipse cx="240" cy="260" rx="90" ry="120" fill="url(#halftone)"/>
+  <!-- Ombre au sol -->
+  <ellipse cx="240" cy="530" rx="120" ry="18" fill="url(#ombre)"/>
+</svg>

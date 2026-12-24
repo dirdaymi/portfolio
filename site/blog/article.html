@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO de base — remplacé dynamiquement par moteur-blog.js -->
+  <title>Article — AM Louki</title>
+  <meta name="description" content="">
+  <meta name="author" content="Abdel-Hamid Mahamat Louki">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="AM Louki — Portfolio Éditorial">
+  <meta property="og:url" content="">
+  <meta property="og:title" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:alt" content="">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:author" content="Abdel-Hamid Mahamat Louki">
+  <meta property="article:published_time" content="">
+  <meta property="article:modified_time" content="">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="">
+  <meta name="twitter:image:alt" content="">
+
+  <!-- Ressources -->
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#C8A84B">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+  <!-- rel prev/next injectés dynamiquement si pagination -->
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/typographie.css">
+  <link rel="stylesheet" href="/styles/grille.css">
+  <link rel="stylesheet" href="/styles/composants.css">
+  <link rel="stylesheet" href="/styles/halftone.css">
+  <link rel="stylesheet" href="/styles/animations.css">
+  <link rel="stylesheet" href="/styles/blog.css">
+</head>
+<body class="fond-papier">
+
+  <a href="#contenu-principal" class="saut-contenu">Aller au contenu principal</a>
+
+  <!-- Barre de progression de lecture -->
+  <div
+    id="barre-lecture"
+    class="barre-lecture"
+    role="progressbar"
+    aria-label="Progression de lecture de l'article"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+    aria-hidden="true"
+  ></div>
+
+  <!-- ═══════ EN-TÊTE ═══════ -->
+  <header id="en-tete-site" class="en-tete-site" role="banner">
+    <div class="conteneur en-tete-site__interieur">
+      <a href="/" class="logo-site" aria-label="AM Louki — Accueil">
+        AM Louki <span>Portfolio Éditorial</span>
+      </a>
+      <nav id="nav-principale" class="nav-principale" aria-label="Navigation principale">
+        <ul role="list">
+          <li><a href="/">Accueil</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/blog/" aria-current="page">Blog</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="actions-en-tete">
+        <button type="button" id="bouton-theme" class="bouton-theme" aria-label="Changer le thème" aria-pressed="false">
+          <i data-lucide="sun" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="nav-principale" aria-label="Ouvrir le menu">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu-principal">
+    <div id="contenu-article">
+
+      <!-- Breadcrumb — Fil d'Ariane (spec §8.1) -->
+      <nav
+        id="breadcrumb"
+        class="conteneur breadcrumb"
+        aria-label="Fil d'Ariane"
+      >
+        <!-- Injecté dynamiquement par rendu-article.js -->
+      </nav>
+
+      <!-- En-tête article (spec §9.2 : aria-labelledby sur article) -->
+      <header class="article-entete conteneur" id="entete-article">
+
+        <!-- Catégorie / rubrique -->
+        <a
+          id="categorie-article"
+          href="/blog/"
+          class="article-entete__categorie label-ui tampon"
+          hidden
+          aria-label="Catégorie de l'article"
+        ></a>
+
+        <!-- H1 unique — injecté dynamiquement -->
+        <h1 id="titre-article" class="article-entete__titre">
+          <!-- Squelette de chargement -->
+          <span class="squelette squelette--titre" aria-hidden="true"></span>
+        </h1>
+
+        <!-- Sous-titre -->
+        <p id="sous-titre-article" class="article-entete__sous-titre" hidden></p>
+
+        <!-- Métadonnées accessibles (spec §9.2) -->
+        <div
+          class="article-entete__meta"
+          aria-label="Informations sur l'article"
+        >
+          <time
+            id="date-article"
+            class="meta-editoriale"
+            datetime=""
+          >
+            <span class="squelette squelette--inline" aria-hidden="true"></span>
+          </time>
+          <span
+            id="temps-lecture"
+            class="meta-editoriale"
+            aria-label="Durée de lecture estimée"
+          ></span>
+          <span
+            id="vues-article"
+            class="meta-editoriale"
+            aria-label="Nombre de vues"
+          ></span>
+        </div>
+
+        <!-- Tags -->
+        <div
+          id="tags-article"
+          class="article-entete__tags"
+          aria-label="Tags de l'article"
+        ></div>
+
+      </header><!-- .article-entete -->
+
+      <!-- Image de couverture — LCP hero -->
+      <div
+        id="image-couverture-article"
+        class="article-image-couverture-zone conteneur"
+        role="presentation"
+      ></div>
+
+      <!-- ════ GRILLE ARTICLE (spec §4.4 asymétrique) ════ -->
+      <!-- [TOC sidebar : col 1–2] [Corps : col 3–10] [Partage : col 11–12] -->
+      <div class="conteneur article-grille">
+
+        <!-- Sidebar gauche : Table des matières -->
+        <aside
+          class="article-sidebar article-sidebar--gauche"
+          aria-label="Table des matières"
+        >
+          <div id="toc-article" class="toc-zone" hidden></div>
+        </aside>
+
+        <!-- Corps principal — accessible avec aria-labelledby -->
+        <article
+          id="corps-article"
+          class="article-corps prose"
+          aria-labelledby="titre-article"
+        >
+          <!-- Squelettes de chargement -->
+          <p class="squelette squelette--paragraphe" aria-hidden="true"></p>
+          <p class="squelette squelette--paragraphe" aria-hidden="true"></p>
+          <p class="squelette squelette--paragraphe" aria-hidden="true"></p>
+          <p class="squelette squelette--paragraphe squelette--court" aria-hidden="true"></p>
+        </article>
+
+        <!-- Sidebar droite : Partage -->
+        <aside
+          class="article-sidebar article-sidebar--droite"
+          aria-label="Partager cet article"
+        >
+          <div class="partage-bloc">
+            <p class="partage-bloc__titre label-ui">Partager</p>
+            <div class="partage-boutons">
+              <a
+                href="#"
+                id="partage-linkedin"
+                class="partage-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partager sur LinkedIn"
+                title="Partager sur LinkedIn"
+              >
+                <i data-lucide="linkedin" aria-hidden="true"></i>
+              </a>
+              <button
+                type="button"
+                id="partage-copier"
+                class="partage-btn"
+                aria-label="Copier le lien de l'article"
+                title="Copier le lien"
+              >
+                <i data-lucide="link-2" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+      </div><!-- .article-grille -->
+
+      <!-- Auteur -->
+      <div
+        id="auteur-article"
+        class="conteneur auteur-zone"
+        aria-label="À propos de l'auteur"
+      ></div>
+
+      <hr class="separateur-editorial conteneur" aria-hidden="true">
+
+      <!-- Articles similaires -->
+      <section
+        id="articles-similaires"
+        class="conteneur articles-similaires"
+        aria-labelledby="titre-similaires"
+        hidden
+      >
+        <header class="section-entete">
+          <h2 id="titre-similaires">Articles similaires</h2>
+          <a href="/blog/" class="bouton bouton--outline">Tout le blog</a>
+        </header>
+        <div id="grille-similaires" class="grille-articles grille-articles--3"></div>
+      </section>
+
+    </div><!-- #contenu-article -->
+  </main>
+
+  <!-- ═══════ PIED DE PAGE ═══════ -->
+  <footer class="pied-page" role="contentinfo">
+    <div class="conteneur pied-page__bas">
+      <p>
+        <small>
+          &copy; <time datetime="2026">2026</time> Abdel-Hamid Mahamat Louki.
+          Tous droits réservés.
+        </small>
+      </p>
+      <nav aria-label="Liens de bas de page">
+        <ul class="pied-page__liens" role="list">
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/sitemap.xml" rel="nofollow">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="/scripts/core/app.js"></script>
+  <script type="module">
+    import { initialiserBlog } from '/scripts/blog/moteur-blog.js';
+    initialiserBlog();
+  </script>
+</body>
+</html>

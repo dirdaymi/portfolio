@@ -1,0 +1,8 @@
+[
+  { "id": "c1000001-0000-0000-0000-000000000001", "slug": "cybersecurite", "nom": "Cybersécurité", "description": "Sécurité des systèmes, pentest et analyse de menaces.", "couleur": "#8B1A1A", "type": "blog", "ordre": 1 },
+  { "id": "c1000002-0000-0000-0000-000000000002", "slug": "reseaux", "nom": "Réseaux", "description": "Architecture réseau, switching, routage et VPN.", "couleur": "#1A3A5C", "type": "blog", "ordre": 2 },
+  { "id": "c1000003-0000-0000-0000-000000000003", "slug": "systemes", "nom": "Systèmes", "description": "Administration Linux/Windows et virtualisation.", "couleur": "#2D5A27", "type": "blog", "ordre": 3 },
+  { "id": "c2000001-0000-0000-0000-000000000001", "slug": "reseaux-securite", "nom": "Réseaux & Sécurité", "description": "Projets d'infrastructure réseau sécurisée.", "couleur": "#1A3A5C", "type": "portfolio", "ordre": 1 },
+  { "id": "c2000002-0000-0000-0000-000000000002", "slug": "cybersecurite-portfolio", "nom": "Cybersécurité", "description": "Audits et tests de pénétration.", "couleur": "#8B1A1A", "type": "portfolio", "ordre": 2 },
+  { "id": "c2000003-0000-0000-0000-000000000003", "slug": "developpement", "nom": "Développement", "description": "Outils et scripts de sécurité.", "couleur": "#7A5C00", "type": "mixte", "ordre": 3 }
+]

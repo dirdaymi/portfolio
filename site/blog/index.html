@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO de base — mis à jour dynamiquement par moteur-blog.js -->
+  <title>Blog — Cybersécurité, Réseaux &amp; Ingénierie | AM Louki</title>
+  <meta name="description" content="Articles de fond sur la cybersécurité, les réseaux et l'ingénierie informatique par Abdel-Hamid Mahamat Louki.">
+  <meta name="author" content="Abdel-Hamid Mahamat Louki">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://amlouki.fr/blog/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://amlouki.fr/blog/">
+  <meta property="og:title" content="Blog — AM Louki">
+  <meta property="og:description" content="Articles sur la cybersécurité, les réseaux et l'ingénierie informatique.">
+  <meta property="og:site_name" content="AM Louki — Portfolio Éditorial">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Blog — AM Louki">
+  <meta name="twitter:description" content="Articles sur la cybersécurité, les réseaux et l'ingénierie informatique.">
+
+  <!-- Ressources -->
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#C8A84B">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/typographie.css">
+  <link rel="stylesheet" href="/styles/grille.css">
+  <link rel="stylesheet" href="/styles/composants.css">
+  <link rel="stylesheet" href="/styles/halftone.css">
+  <link rel="stylesheet" href="/styles/animations.css">
+  <link rel="stylesheet" href="/styles/blog.css">
+
+  <!-- Pagination rel prev/next injectés dynamiquement par liste-articles.js -->
+</head>
+<body class="fond-papier">
+
+  <a href="#contenu-principal" class="saut-contenu">Aller au contenu principal</a>
+
+  <!-- ═══════ EN-TÊTE ═══════ -->
+  <header id="en-tete-site" class="en-tete-site" role="banner">
+    <div class="conteneur en-tete-site__interieur">
+      <a href="/" class="logo-site" aria-label="AM Louki — Accueil">
+        AM Louki <span>Portfolio Éditorial</span>
+      </a>
+      <nav id="nav-principale" class="nav-principale" aria-label="Navigation principale">
+        <ul role="list">
+          <li><a href="/">Accueil</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/blog/" aria-current="page">Blog</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="actions-en-tete">
+        <button type="button" id="bouton-theme" class="bouton-theme" aria-label="Changer le thème" aria-pressed="false">
+          <i data-lucide="sun" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="nav-principale" aria-label="Ouvrir le menu">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu-principal">
+
+    <!-- ═══════ MASTHEAD ÉDITORIAL ═══════ -->
+    <section class="blog-masthead grain-anime" aria-labelledby="titre-blog">
+      <div class="conteneur">
+        <div class="blog-masthead__interieur">
+
+          <!-- Colonne titre -->
+          <div class="blog-masthead__colonne-titre">
+            <p class="label-ui meta-editoriale">Publication régulière</p>
+            <h1 id="titre-blog" class="blog-masthead__titre">
+              Le <em>Blog</em>
+            </h1>
+            <p class="lead blog-masthead__lead">
+              Analyses techniques, retours d'expérience et veille sur la
+              cybersécurité, les réseaux et l'ingénierie des systèmes.
+            </p>
+            <!-- Tampon éditorial (spec §4.3) -->
+            <span class="tampon tampon--rotation" aria-hidden="true">En ligne</span>
+          </div>
+
+          <!-- Colonne recherche -->
+          <div class="blog-masthead__colonne-recherche">
+            <form
+              id="formulaire-recherche"
+              class="formulaire-recherche"
+              role="search"
+              aria-label="Recherche d'articles"
+            >
+              <div class="champ-recherche-conteneur">
+                <label for="champ-recherche" class="sr-only">Rechercher un article</label>
+                <i data-lucide="search" class="champ-recherche__icone" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="champ-recherche"
+                  name="q"
+                  class="champ-saisie champ-recherche__input"
+                  placeholder="Rechercher un article…"
+                  autocomplete="off"
+                  aria-controls="suggestions-recherche"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  spellcheck="false"
+                >
+                <button type="submit" class="bouton-recherche-submit" aria-label="Lancer la recherche">
+                  <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <!-- Suggestions autocomplete -->
+              <div
+                id="suggestions-recherche"
+                class="suggestions-recherche"
+                role="listbox"
+                aria-label="Suggestions de recherche"
+                hidden
+              ></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ CORPS BLOG — Grille éditoriale asymétrique ═══════ -->
+    <div class="conteneur blog-corps">
+
+      <!-- COLONNE PRINCIPALE (col 1–8 sur 12) -->
+      <div class="blog-principal" id="blog-principal">
+
+        <!-- Filtres catégories — nav accessible -->
+        <nav
+          id="filtres-categories"
+          class="filtres-categories"
+          aria-label="Filtrer par catégorie"
+          aria-live="polite"
+        >
+          <!-- Rendu dynamique par liste-articles.js -->
+          <a href="/blog/" class="filtre-categorie filtre-categorie--actif" aria-current="true">
+            Tous les articles
+          </a>
+        </nav>
+
+        <!-- Barre outils : compteur + tri -->
+        <div class="blog-barre-outils" role="status" aria-live="polite">
+          <p id="compteur-articles" class="meta-editoriale">
+            <span aria-hidden="true">—</span>
+            <span class="sr-only">Chargement des articles…</span>
+          </p>
+        </div>
+
+        <!-- Grille articles — résultats dynamiques -->
+        <div
+          id="liste-articles"
+          class="grille-articles"
+          aria-live="polite"
+          aria-label="Liste des articles"
+          aria-busy="true"
+        >
+          <!-- Squelettes de chargement -->
+          <div class="carte-article carte-article--squelette" aria-hidden="true"></div>
+          <div class="carte-article carte-article--squelette" aria-hidden="true"></div>
+          <div class="carte-article carte-article--squelette" aria-hidden="true"></div>
+          <div class="carte-article carte-article--squelette" aria-hidden="true"></div>
+        </div>
+
+        <!-- Pagination -->
+        <nav
+          id="pagination-blog"
+          class="pagination-blog"
+          aria-label="Pagination des articles"
+          hidden
+        ></nav>
+
+      </div>
+
+      <!-- SIDEBAR (col 9–12 sur 12) -->
+      <aside class="blog-sidebar" aria-label="À propos et rubriques">
+
+        <!-- À propos de l'auteur -->
+        <div class="sidebar-bloc papier-dechire">
+          <p class="sidebar-bloc__titre label-ui">L'auteur</p>
+          <p class="sidebar-bloc__texte">
+            Abdel-Hamid Mahamat Louki — ingénieur sécurité et réseaux en
+            formation à l'Université Mundiapolis, Casablanca.
+          </p>
+          <a href="/#contact" class="bouton bouton--outline bouton--petit">Me contacter</a>
+        </div>
+
+        <!-- Rubriques dynamiques -->
+        <div class="sidebar-bloc">
+          <p class="sidebar-bloc__titre label-ui">Rubriques</p>
+          <nav aria-label="Catégories du blog">
+            <ul class="sidebar-categories" role="list" id="sidebar-categories">
+              <li><a href="/blog/" style="font-weight:700;" aria-current="true">Tous les articles</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Tags populaires -->
+        <div class="sidebar-bloc">
+          <p class="sidebar-bloc__titre label-ui">Tags</p>
+          <div id="sidebar-tags" class="sidebar-tags" aria-label="Tags populaires">
+            <!-- Rendu dynamique -->
+          </div>
+        </div>
+
+      </aside>
+
+    </div><!-- .blog-corps -->
+
+  </main>
+
+  <!-- ═══════ PIED DE PAGE ═══════ -->
+  <footer class="pied-page" role="contentinfo">
+    <div class="conteneur pied-page__bas">
+      <p>
+        <small>
+          &copy; <time datetime="2026">2026</time> Abdel-Hamid Mahamat Louki.
+          Tous droits réservés.
+        </small>
+      </p>
+      <nav aria-label="Liens de bas de page">
+        <ul class="pied-page__liens" role="list">
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/sitemap.xml" rel="nofollow">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="/scripts/core/app.js"></script>
+  <script type="module">
+    import { initialiserBlog } from '/scripts/blog/moteur-blog.js';
+    initialiserBlog();
+  </script>
+</body>
+</html>

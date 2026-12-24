@@ -1,0 +1,38 @@
+# robots.txt — AM Louki Portfolio Éditorial
+# https://amlouki.fr/robots.txt
+
+# Tous les robots de recherche
+User-agent: *
+Allow: /
+Allow: /blog/
+Allow: /portfolio/
+Allow: /assets/images/
+Allow: /assets/icons/
+
+# Zones privées — aucun accès
+Disallow: /admin/
+Disallow: /data/
+Disallow: /scripts/
+Disallow: /styles/
+Disallow: /*.json$
+
+# Googlebot spécifique (optimisation crawl)
+User-agent: Googlebot
+Allow: /
+Allow: /blog/
+Allow: /portfolio/
+Disallow: /admin/
+Disallow: /data/
+
+# Crawl-delay pour les robots moins respectueux
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: DotBot
+Disallow: /
+
+# Sitemap
+Sitemap: https://amlouki.fr/sitemap.xml

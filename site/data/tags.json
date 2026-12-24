@@ -1,0 +1,12 @@
+[
+  { "id": "t001", "slug": "zero-trust",  "nom": "Zero Trust",   "type": "blog" },
+  { "id": "t002", "slug": "securite",    "nom": "Sécurité",     "type": "blog" },
+  { "id": "t003", "slug": "reseau",      "nom": "Réseau",       "type": "blog" },
+  { "id": "t004", "slug": "vlan",        "nom": "VLAN",         "type": "blog" },
+  { "id": "t005", "slug": "owasp",       "nom": "OWASP",        "type": "blog" },
+  { "id": "t006", "slug": "web",         "nom": "Web",          "type": "blog" },
+  { "id": "t007", "slug": "pentest",     "nom": "Pentest",      "type": "blog" },
+  { "id": "t008", "slug": "iam",         "nom": "IAM",          "type": "blog" },
+  { "id": "t009", "slug": "cisco",       "nom": "Cisco",        "type": "blog" },
+  { "id": "t010", "slug": "linux",       "nom": "Linux",        "type": "blog" }
+]

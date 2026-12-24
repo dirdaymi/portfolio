@@ -1,0 +1,14 @@
+{
+  "name": "am-louki-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio éditorial vintage — AM Louki",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve . --listen 3000",
+    "start": "npx serve . --listen 3000",
+    "build": "echo 'Site statique — aucun build requis.'"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

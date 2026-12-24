@@ -1,0 +1,43 @@
+/* Grille éditoriale asymétrique — mobile first */
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--espace-5);
+}
+
+.grille-editoriale {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espace-5);
+}
+
+@media (min-width: 768px) {
+  .conteneur {
+    padding-inline: var(--espace-6);
+  }
+
+  .grille-editoriale {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espace-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .conteneur {
+    padding-inline: var(--espace-8);
+  }
+
+  .grille-editoriale {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--gouttiere);
+  }
+
+  .col-1-8  { grid-column: 1 / 9; }
+  .col-1-10 { grid-column: 1 / 11; }
+  .col-3-10 { grid-column: 3 / 11; }
+  .col-9-13 { grid-column: 9 / 13; }
+  .col-1-13 { grid-column: 1 / -1; }
+  .col-5-9  { grid-column: 5 / 9; }
+}

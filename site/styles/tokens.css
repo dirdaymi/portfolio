@@ -1,0 +1,159 @@
+/* ============================================
+   TOKENS DE DESIGN — SYSTÈME ÉDITORIAL VINTAGE
+   Palette : Noir & Jaune Vintage
+   ============================================ */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@400;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Archivo:wght@400;600&display=swap');
+
+:root {
+  --couleur-encre:          #0A0A0A;
+  --couleur-papier:         #F5F0E8;
+  --couleur-accent:         #C8A84B;
+  --couleur-accent-chaud:   #D4891A;
+  --couleur-rouge-edition:  #8B1A1A;
+
+  --gris-1:  #1A1A1A;
+  --gris-2:  #2D2D2D;
+  --gris-3:  #4A4A4A;
+  --gris-4:  #6B6B6B;
+  --gris-5:  #9A9A9A;
+  --gris-6:  #C4BDB2;
+  --gris-7:  #DDD8D0;
+  --gris-8:  #EDEAE4;
+
+  --couleur-succes:       #2D5A27;
+  --couleur-erreur:       #7A1A1A;
+  --couleur-avertissement: #7A5C00;
+  --couleur-info:         #1A3A5C;
+
+  --police-titre:     'Playfair Display', 'Times New Roman', serif;
+  --police-corps:     'Libre Baskerville', Georgia, serif;
+  --police-mono:      'Courier Prime', 'Courier New', monospace;
+  --police-sans:      'Archivo', 'Helvetica Neue', sans-serif;
+  --police-condensee: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  --taille-xs:      0.563rem;
+  --taille-sm:      0.750rem;
+  --taille-base:    1.000rem;
+  --taille-md:      1.333rem;
+  --taille-lg:      1.777rem;
+  --taille-xl:      2.369rem;
+  --taille-2xl:     3.157rem;
+  --taille-3xl:     4.209rem;
+  --taille-4xl:     5.610rem;
+  --taille-display: 7.478rem;
+
+  --espace-1:  0.25rem;
+  --espace-2:  0.5rem;
+  --espace-3:  0.75rem;
+  --espace-4:  1rem;
+  --espace-5:  1.5rem;
+  --espace-6:  2rem;
+  --espace-7:  3rem;
+  --espace-8:  4rem;
+  --espace-9:  6rem;
+  --espace-10: 8rem;
+  --espace-11: 12rem;
+
+  --colonnes:        12;
+  --gouttiere:       1.5rem;
+  --largeur-max:     1440px;
+  --largeur-texte:   72ch;
+  --largeur-etroite: 48ch;
+
+  --bord-fin:    1px solid var(--couleur-encre);
+  --bord-moyen:  2px solid var(--couleur-encre);
+  --bord-epais:  4px solid var(--couleur-encre);
+  --bord-accent: 3px solid var(--couleur-accent);
+  --rayon-0:     0;
+  --rayon-sm:    2px;
+
+  --ombre-encre:    4px 4px 0 var(--couleur-encre);
+  --ombre-accent:   4px 4px 0 var(--couleur-accent);
+  --ombre-douce:    2px 2px 8px rgba(10, 10, 10, 0.15);
+  --ombre-profonde: 6px 6px 20px rgba(10, 10, 10, 0.25);
+  --ombre-dure:     8px 8px 0 var(--gris-2);
+
+  --duree-rapide:  150ms;
+  --duree-normale: 300ms;
+  --duree-lente:   500ms;
+  --courbe-edito:  cubic-bezier(0.25, 0.1, 0.25, 1);
+  --courbe-ressort: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --z-dessous:   -1;
+  --z-base:       0;
+  --z-elevation: 10;
+  --z-flottant:  50;
+  --z-modal:    100;
+  --z-toast:    200;
+  --z-max:      999;
+
+  --halftone-point: radial-gradient(circle, var(--couleur-encre) 1px, transparent 1px);
+  --halftone-taille: 4px 4px;
+
+  --bp-sm:  480px;
+  --bp-md:  768px;
+  --bp-lg:  1024px;
+  --bp-xl:  1280px;
+  --bp-2xl: 1440px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --couleur-encre:        #F0EBE0;
+    --couleur-papier:       #0F0E0C;
+    --couleur-accent:       #C8A84B;
+    --couleur-accent-chaud: #E0A020;
+    --gris-1:  #EDEAE4;
+    --gris-2:  #C4BDB2;
+    --gris-3:  #9A9A9A;
+    --gris-4:  #6B6B6B;
+    --gris-5:  #4A4A4A;
+    --gris-6:  #2D2D2D;
+    --gris-7:  #1E1D1A;
+    --gris-8:  #151411;
+    --ombre-encre: 4px 4px 0 var(--couleur-accent);
+    --ombre-dure:  8px 8px 0 var(--gris-6);
+    color-scheme: dark;
+  }
+}
+
+/* Bascule manuelle du thème (prioritaire sur prefers-color-scheme) */
+[data-theme="clair"] {
+  --couleur-encre:        #0A0A0A;
+  --couleur-papier:       #F5F0E8;
+  --couleur-accent:       #C8A84B;
+  --couleur-accent-chaud: #D4891A;
+  --gris-1:  #1A1A1A;
+  --gris-2:  #2D2D2D;
+  --gris-3:  #4A4A4A;
+  --gris-4:  #6B6B6B;
+  --gris-5:  #9A9A9A;
+  --gris-6:  #C4BDB2;
+  --gris-7:  #DDD8D0;
+  --gris-8:  #EDEAE4;
+  --ombre-encre: 4px 4px 0 var(--couleur-encre);
+  --ombre-dure:  8px 8px 0 var(--gris-2);
+  color-scheme: light;
+}
+
+[data-theme="sombre"] {
+  --couleur-encre:        #F0EBE0;
+  --couleur-papier:       #0F0E0C;
+  --couleur-accent:       #C8A84B;
+  --couleur-accent-chaud: #E0A020;
+  --gris-1:  #EDEAE4;
+  --gris-2:  #C4BDB2;
+  --gris-3:  #9A9A9A;
+  --gris-4:  #6B6B6B;
+  --gris-5:  #4A4A4A;
+  --gris-6:  #2D2D2D;
+  --gris-7:  #1E1D1A;
+  --gris-8:  #151411;
+  --ombre-encre: 4px 4px 0 var(--couleur-accent);
+  --ombre-dure:  8px 8px 0 var(--gris-6);
+  color-scheme: dark;
+}

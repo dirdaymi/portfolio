@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#1a1a1a"/>
+  <defs>
+    <pattern id="halftone" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.5" fill="#C8A84B" opacity="0.4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#halftone)"/>
+  <rect x="60" y="60" width="680" height="2" fill="#C8A84B" opacity="0.6"/>
+  <rect x="60" y="388" width="680" height="2" fill="#C8A84B" opacity="0.6"/>
+  <text x="400" y="200" font-family="serif" font-size="80" font-weight="900" fill="#C8A84B" opacity="0.15" text-anchor="middle">01</text>
+  <text x="400" y="240" font-family="serif" font-size="18" fill="#C8A84B" text-anchor="middle" letter-spacing="8">CYBERSÉCURITÉ</text>
+  <text x="400" y="280" font-family="serif" font-size="12" fill="#ffffff" opacity="0.4" text-anchor="middle" letter-spacing="4">AM LOUKI — PORTFOLIO ÉDITORIAL</text>
+</svg>

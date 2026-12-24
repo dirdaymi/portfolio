@@ -1,0 +1,567 @@
+/* =============================================================
+   ACCUEIL — Composition éditoriale journal vintage
+   Dépend de : tokens.css, composants.css, animations.css
+   ============================================================= */
+
+/* ——— HERO ——— */
+.section-hero {
+  position: relative;
+  padding-block: var(--espace-8) var(--espace-10);
+  overflow: hidden;
+  border-bottom: var(--bord-moyen);
+}
+
+/* Grille colonnes en filigrane */
+.section-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      transparent 49.5%,
+      var(--couleur-encre) 49.5%,
+      var(--couleur-encre) 50.5%,
+      transparent 50.5%),
+    linear-gradient(0deg,
+      transparent 49.5%,
+      color-mix(in srgb, var(--couleur-encre) 6%, transparent) 49.5%,
+      color-mix(in srgb, var(--couleur-encre) 6%, transparent) 50.5%,
+      transparent 50.5%);
+  background-size: 8.33% 100%, 100% 12.5%;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* Grille hero 12 colonnes */
+.hero-grille {
+  display: grid;
+  gap: var(--espace-7);
+  align-items: end;
+}
+
+@media (min-width: 1024px) {
+  .hero-grille {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--gouttiere);
+    min-height: min(85vh, 900px);
+    align-items: center;
+  }
+
+  .hero-contenu {
+    grid-column: 1 / 8;
+    align-self: center;
+  }
+
+  .hero-visuel {
+    grid-column: 7 / 13;
+    grid-row: 1;
+  }
+}
+
+/* Bandeau journal */
+.hero-bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding-bottom: var(--espace-4);
+  margin-bottom: var(--espace-5);
+  border-bottom: var(--bord-moyen);
+}
+
+.hero-bandeau__date {
+  font-family: var(--police-mono);
+  font-size: var(--taille-sm);
+}
+
+.hero-bandeau__edition {
+  font-family: var(--police-condensee);
+  font-size: var(--taille-sm);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--couleur-accent-chaud);
+}
+
+/* Titre héro */
+.hero-titre {
+  font-size: clamp(var(--taille-2xl), 9vw, var(--taille-display));
+  margin-bottom: var(--espace-4);
+  line-height: 1;
+}
+
+.hero-titre__prenom {
+  display: block;
+  font-size: 0.35em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gris-4);
+  margin-bottom: var(--espace-2);
+}
+
+.hero-sous-titre {
+  font-family: var(--police-sans);
+  font-size: clamp(var(--taille-md), 3vw, var(--taille-xl));
+  font-weight: 700;
+  margin-bottom: var(--espace-5);
+  color: var(--couleur-accent-chaud);
+}
+
+.hero-lead {
+  margin-bottom: var(--espace-6);
+  color: var(--gris-3);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-6);
+}
+
+/* Indicateur de disponibilité */
+.hero-statut {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-2);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-statut__point {
+  width: 8px;
+  height: 8px;
+  background: var(--couleur-succes);
+  border-radius: 50%;
+  animation: pulsation 2s ease-in-out infinite;
+}
+
+@keyframes pulsation {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-statut__point { animation: none; }
+}
+
+/* Zone visuelle hero */
+.hero-visuel {
+  position: relative;
+  min-height: 420px;
+}
+
+.hero-scene {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  aspect-ratio: 4 / 5;
+}
+
+/* Calques papier superposés */
+.hero-calque {
+  position: absolute;
+  border: var(--bord-fin);
+  background: color-mix(in srgb, var(--couleur-papier) 90%, var(--couleur-accent) 10%);
+  box-shadow: var(--ombre-douce);
+}
+
+.hero-calque--1 {
+  inset: 8% 5% 15% 10%;
+  transform: rotate(-4deg);
+  z-index: 1;
+}
+
+.hero-calque--2 {
+  inset: 12% 10% 10% 5%;
+  transform: rotate(2deg);
+  z-index: 2;
+  background: color-mix(in srgb, var(--couleur-accent) 15%, var(--couleur-papier));
+}
+
+.hero-calque--3 {
+  inset: 5% 8% 20% 12%;
+  transform: rotate(-1deg);
+  z-index: 0;
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+/* Portrait */
+.hero-portrait-conteneur {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-portrait {
+  width: 90%;
+  max-height: 96%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: contrast(1.08) saturate(0.85);
+}
+
+/* Étiquettes papier flottantes */
+.etiquette-papier {
+  position: absolute;
+  z-index: 10;
+  padding: var(--espace-2) var(--espace-3);
+  background: var(--couleur-papier);
+  border: var(--bord-fin);
+  box-shadow: var(--ombre-encre);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  --rotation: -3deg;
+  transform: rotate(var(--rotation));
+}
+
+.etiquette-papier__icone {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: var(--espace-1);
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.etiquette-papier--cyber {
+  top: 6%;
+  right: -2%;
+  --rotation: 4deg;
+  border-color: var(--couleur-accent);
+  color: var(--couleur-accent-chaud);
+}
+
+.etiquette-papier--reseau {
+  bottom: 28%;
+  left: -6%;
+  --rotation: -5deg;
+}
+
+.etiquette-papier--dispo {
+  bottom: 8%;
+  right: 4%;
+  --rotation: 2deg;
+  color: var(--couleur-rouge-edition);
+  border-color: var(--couleur-rouge-edition);
+}
+
+@media (max-width: 1023px) {
+  .etiquette-papier--cyber { right: 0; }
+  .etiquette-papier--reseau { left: 0; }
+}
+
+/* ——— SECTION CHIFFRES ——— */
+.section-chiffres {
+  border-block: var(--bord-fin);
+  padding-block: var(--espace-6);
+  background: color-mix(in srgb, var(--couleur-accent) 6%, var(--couleur-papier));
+}
+
+.chiffres-grille {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.chiffre-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-1);
+  padding: var(--espace-4) var(--espace-7);
+  text-align: center;
+}
+
+.chiffre-item__valeur {
+  font-family: var(--police-titre);
+  font-size: clamp(var(--taille-xl), 5vw, var(--taille-3xl));
+  font-weight: 800;
+  line-height: 1;
+  color: var(--couleur-encre);
+}
+
+.chiffre-item__label {
+  color: var(--gris-4);
+  font-size: var(--taille-xs);
+}
+
+.chiffre-separateur {
+  width: 1px;
+  height: 3rem;
+  background: var(--couleur-encre);
+  opacity: 0.2;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .chiffre-separateur { display: none; }
+  .chiffre-item { padding: var(--espace-4); width: 50%; }
+}
+
+/* ——— SECTION A LA UNE ——— */
+.section-une {
+  padding-block: var(--espace-9);
+}
+
+.section-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-7);
+  padding-bottom: var(--espace-4);
+  border-bottom: var(--bord-moyen);
+}
+
+.section-entete h2 {
+  font-size: clamp(var(--taille-lg), 4vw, var(--taille-2xl));
+}
+
+.grille-cartes {
+  display: grid;
+  gap: var(--espace-5);
+}
+
+@media (min-width: 768px) {
+  .grille-cartes { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .grille-cartes--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+.carte-editoriale__numero {
+  font-family: var(--police-titre);
+  font-size: var(--taille-3xl);
+  line-height: 1;
+  color: color-mix(in srgb, var(--couleur-accent) 40%, transparent);
+  padding: var(--espace-4) var(--espace-5) 0;
+}
+
+.carte-editoriale__tag {
+  display: inline-block;
+  margin-bottom: var(--espace-3);
+  padding: var(--espace-1) var(--espace-2);
+  background: var(--couleur-encre);
+  color: var(--couleur-papier);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ——— SECTION EXPERTISES ——— */
+.section-expertises {
+  padding-block: var(--espace-9);
+  background: color-mix(in srgb, var(--couleur-encre) 3%, var(--couleur-papier));
+  border-block: var(--bord-fin);
+}
+
+.liste-expertises {
+  display: grid;
+  gap: var(--espace-4);
+}
+
+@media (min-width: 768px) {
+  .liste-expertises { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .liste-expertises { grid-template-columns: repeat(4, 1fr); }
+}
+
+.expertise-item {
+  padding: var(--espace-5);
+  border: var(--bord-fin);
+  background: var(--couleur-papier);
+  transition:
+    box-shadow var(--duree-normale) var(--courbe-edito),
+    transform var(--duree-normale) var(--courbe-edito);
+}
+
+.expertise-item:hover {
+  box-shadow: var(--ombre-encre);
+  transform: translate(-1px, -1px);
+}
+
+.expertise-item__icone {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: var(--espace-3);
+  color: var(--couleur-accent-chaud);
+}
+
+.expertise-item h3 {
+  font-size: var(--taille-base);
+  margin-bottom: var(--espace-2);
+}
+
+.expertise-item p {
+  font-size: var(--taille-sm);
+  color: var(--gris-4);
+  line-height: 1.7;
+}
+
+/* ——— CITATION EDITORIALE ——— */
+.section-citation {
+  padding-block: var(--espace-10);
+}
+
+.bloc-citation {
+  position: relative;
+  padding: var(--espace-8) var(--espace-6);
+  text-align: center;
+}
+
+.bloc-citation::before {
+  content: '\201C';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--police-titre);
+  font-size: var(--taille-4xl);
+  line-height: 1;
+  color: var(--couleur-accent);
+  opacity: 0.5;
+}
+
+.bloc-citation blockquote {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: clamp(var(--taille-md), 3vw, var(--taille-xl));
+  max-width: var(--largeur-texte);
+  margin-inline: auto;
+  line-height: 1.5;
+}
+
+.bloc-citation cite {
+  display: block;
+  margin-top: var(--espace-5);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-sm);
+  font-style: normal;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gris-4);
+}
+
+/* ——— APERCU BLOG ——— */
+.section-apercu {
+  padding-block: var(--espace-9);
+}
+
+.apercu-article {
+  display: grid;
+  gap: var(--espace-6);
+}
+
+@media (min-width: 1024px) {
+  .apercu-article {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+  }
+}
+
+.apercu-article__image {
+  aspect-ratio: 16 / 10;
+  background: color-mix(in srgb, var(--couleur-accent) 20%, var(--couleur-papier));
+  border: var(--bord-fin);
+  position: relative;
+  overflow: hidden;
+}
+
+.apercu-article__image::after {
+  content: 'APERCU';
+  position: absolute;
+  bottom: var(--espace-4);
+  right: var(--espace-4);
+  font-family: var(--police-condensee);
+  font-size: var(--taille-sm);
+  letter-spacing: 0.2em;
+  padding: var(--espace-1) var(--espace-3);
+  border: var(--bord-fin);
+  background: var(--couleur-papier);
+}
+
+.apercu-article__texte h3 {
+  font-size: clamp(var(--taille-md), 3vw, var(--taille-lg));
+  margin-block: var(--espace-3) var(--espace-4);
+}
+
+/* ——— CONTACT ——— */
+.section-contact {
+  padding-block: var(--espace-10);
+  border-top: var(--bord-moyen);
+}
+
+.contact-grille {
+  display: grid;
+  gap: var(--espace-6);
+}
+
+@media (min-width: 768px) {
+  .contact-grille {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.contact-cartes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.contact-carte {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-4);
+  padding: var(--espace-4);
+  border: var(--bord-fin);
+  text-decoration: none;
+  transition:
+    transform var(--duree-rapide) var(--courbe-edito),
+    box-shadow var(--duree-rapide) var(--courbe-edito);
+}
+
+.contact-carte:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--ombre-encre);
+}
+
+.contact-carte__icone {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  color: var(--couleur-accent-chaud);
+}
+
+.contact-carte__label {
+  display: block;
+  font-family: var(--police-condensee);
+  font-size: var(--taille-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gris-4);
+  margin-bottom: var(--espace-1);
+}
+
+.contact-carte__valeur {
+  display: block;
+  font-weight: 700;
+}

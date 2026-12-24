@@ -1,0 +1,96 @@
+/* Système typographique éditorial */
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/playfairdisplay/v37/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/librebaskerville/v16/kmKnZrc3Hgbbcjq75U4uslyuy4kn0pNeYRI4CN2V.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/archivo/v19/k3kPo8UDI-qHrXn7PWNC.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/barlowcondensed/v13/H1kmT_76x0N1m9fE0q1ly9mBIv4.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/courierprime/v11/u-450q2lgwslOqpF_6gQ8kELWwA.woff2') format('woff2');
+}
+
+body {
+  font-family: var(--police-corps);
+  font-size: var(--taille-base);
+  color: var(--couleur-encre);
+  background-color: var(--couleur-papier);
+}
+
+h1,
+h2 {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+h3,
+h4 {
+  font-family: var(--police-sans);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(var(--taille-2xl), 8vw, var(--taille-display)); }
+h2 { font-size: clamp(var(--taille-xl), 5vw, var(--taille-3xl)); }
+h3 { font-size: var(--taille-lg); }
+h4 { font-size: var(--taille-md); }
+
+.label-ui {
+  font-family: var(--police-condensee);
+  font-size: var(--taille-sm);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.meta-editoriale {
+  font-family: var(--police-mono);
+  font-size: var(--taille-sm);
+  letter-spacing: 0.05em;
+}
+
+.citation-editoriale {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: var(--taille-lg);
+  line-height: 1.4;
+}
+
+.lead {
+  font-size: var(--taille-md);
+  line-height: 1.7;
+  max-width: var(--largeur-texte);
+}
